@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수주 레이더 · 한결 디지털금융</title><style>:root {
+  color-scheme: light;
+  --canvas: #f5f7f6;
+  --surface: #fff;
+  --text: #162d2b;
+  --muted: #526662;
+  --line: #cedbd6;
+  --accent: #00684f;
+  --pale: #e5f4eb;
+  --columns: 3.6rem minmax(12rem, 1fr) 8.4rem 9rem 4.4rem 1rem;
+  font: 100%/1.55 "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--canvas); overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+.shell { max-width: 76rem; margin: auto; padding-inline: clamp(1rem, 4vw, 3.5rem); }
+.mast { color: white; background: #123a31; }
+.mast-inner, .brand, .heading, .section-title, .detail-header { display: flex; align-items: center; }
+.mast-inner { min-height: 4rem; justify-content: space-between; gap: 1rem; }
+.brand { font-size: 1.15rem; letter-spacing: -.03em; gap: .7rem; font-weight: 750; }
+.radar-mark {
+  width: 1.75rem; height: 1.75rem; border: 1.5px solid #c2f4bb; border-radius: 50%; position: relative;
+  background: repeating-radial-gradient(circle at center, transparent 0 4px, #78ad93 5px, transparent 6px 8px);
+}
+.radar-mark::after { content: ""; position: absolute; width: 50%; height: 2px; left: 50%; top: 50%; transform-origin: left; transform: rotate(-40deg); background: #d3ff8f; }
+.source { color: #d2e8df; font-size: .85rem; }
+main { padding-block: clamp(1.75rem, 4vw, 3.25rem) 4rem; }
+.heading { justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+h1, h2, h3, h4, p, dl, dd, blockquote { margin: 0; }
+h1, h2, h3, h4 { line-height: 1.3; }
+h1 { font-size: clamp(2rem, 4vw, 3.25rem); letter-spacing: -.065em; }
+h2 { font-size: 1.45rem; letter-spacing: -.045em; }
+.eyebrow { font-size: .88rem; font-weight: 650; color: var(--accent); margin-bottom: .5rem; }
+.timestamp { color: var(--muted); font-size: .82rem; }
+.metrics {
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); padding: 1.25rem 0;
+  border: 1px solid var(--line); border-radius: .75rem; margin: 1.6rem 0 2.5rem; background: var(--surface);
+}
+.metrics div { padding: 0 clamp(.75rem, 2.5vw, 2rem); }
+.metrics div + div { border-left: 1px solid var(--line); }
+.metrics dt { font-size: .9rem; color: var(--muted); }
+.metrics dt small { display: inline-block; font-size: .72rem; }
+.metrics dd { margin-top: .4rem; font-weight: 750; font-size: clamp(1.55rem, 3vw, 2.4rem); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.metrics dd small { margin-left: .35rem; font-size: .8rem; font-weight: 500; color: var(--muted); }
+.section-title, .detail-header { justify-content: space-between; gap: .8rem; }
+#count { color: var(--muted); font-size: .9rem; }
+.filters { display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr auto; gap: .75rem; align-items: end; margin: 1rem 0 1.35rem; }
+.filters label { color: var(--muted); font-size: .8rem; font-weight: 650; min-width: 0; }
+input, select, button {
+  font: inherit; font-size: .92rem; font-weight: 450; color: var(--text); border: 1px solid #a6b9b0;
+  border-radius: .4rem; padding: .58rem .65rem; background: white; min-height: 2.65rem;
+}
+input, select { display: block; width: 100%; margin-top: .24rem; }
+button, select, summary { cursor: pointer; }
+button { padding-inline: .95rem; }
+button:hover { border-color: var(--accent); color: var(--accent); }
+:focus-visible { outline: 3px solid #167256; outline-offset: 2px; }
+.columns, summary { display: grid; grid-template-columns: var(--columns); align-items: center; gap: .8rem; padding-inline: 1rem; }
+.columns { font-size: .78rem; font-weight: 650; color: var(--muted); padding-block: .55rem; }
+.notices { list-style: none; margin: 0; padding: 0; border-top: 2px solid #527367; }
+.opportunity { background: var(--surface); border-bottom: 1px solid var(--line); }
+summary { list-style: none; position: relative; padding-block: 1.12rem; }
+summary::-webkit-details-marker { display: none; }
+summary:hover, details[open] summary { background: #f1f7f3; }
+.rank, .kind, .tags span { display: inline-block; border-radius: .3rem; }
+.rank {
+  justify-self: start; min-width: 2.15rem; padding: .32rem .45rem; text-align: center;
+  font-weight: 750; font-variant-numeric: tabular-nums; background: var(--pale); color: var(--accent);
+}
+.excluded .rank { background: #f8ece6; color: #894726; font-size: .8rem; }
+.identity { min-width: 0; }
+.identity strong, .teaser, .meta { display: block; }
+.identity strong { font-size: 1.01rem; line-height: 1.45; margin: .28rem 0 .17rem; }
+.meta, .teaser, .field small, .identifiers { color: var(--muted); font-size: .8rem; }
+.kind { font-weight: 650; font-size: .74rem; color: #345b4d; background: #eff4ed; padding: .07rem .33rem; margin-right: .2rem; }
+.field { display: flex; flex-direction: column; font-size: .87rem; font-variant-numeric: tabular-nums; }
+.number { font-weight: 750; font-variant-numeric: tabular-nums; font-size: 1.1rem; color: var(--accent); }
+.excluded .number { color: var(--muted); }
+.number small { font-size: .72rem; font-weight: 450; }
+.chevron { width: .5rem; height: .5rem; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); }
+details[open] .chevron { transform: rotate(225deg); }
+.mobile-label { display: none; }
+.detail { padding: 1.25rem; border-top: 1px solid var(--line); }
+.detail h3 { font-size: 1.06rem; }
+.detail-header a { color: var(--accent); font-size: .85rem; }
+.identifiers { margin: .45rem 0; }
+.tags { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .6rem; }
+.tags span { font-size: .78rem; padding: .16rem .4rem; background: var(--pale); color: var(--accent); }
+.components { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; margin-top: .95rem; }
+.component { padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .5rem; }
+.component h4 { font-size: .87rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; }
+.component h4 span { color: var(--accent); }
+.component p, blockquote { margin-top: .4rem; color: var(--muted); font-size: .83rem; }
+blockquote { border-left: 3px solid #a7c6b2; padding-left: .7rem; white-space: pre-line; }
+.empty { padding: 3rem 1rem; text-align: center; color: var(--muted); border-bottom: 1px solid var(--line); }
+@media (max-width: 55rem) {
+  .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filters label:first-child { grid-column: span 2; }
+  .columns { display: none; }
+  summary { grid-template-columns: auto 1fr 1fr auto; gap: .6rem; }
+  .rank { grid-column: 1; }
+  .identity { grid-column: 2/4; }
+  .chevron { grid-row: 1; grid-column: 4; }
+  .field:nth-child(3) { grid-column: 2; }
+  .field:nth-child(4) { grid-column: 3; }
+  .number { grid-column: 4; }
+  .mobile-label { display: block; color: var(--muted); font-size: .7rem; font-weight: 500; }
+}
+@media (max-width: 36rem) {
+  .metrics { margin-bottom: 1.75rem; }
+  .metrics dt { font-size: .78rem; }
+  .metrics dt small { display: none; }
+  .filters { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .filters label:first-child { grid-column: 1/-1; }
+  .components { grid-template-columns: 1fr; }
+  summary { padding: .9rem .65rem; gap: .5rem; }
+  .rank { min-width: 1.6rem; font-size: .85rem; }
+  .field { font-size: .77rem; }
+}
+@media print {
+  .filters, .chevron { display: none; }
+  body, .mast { background: white; color: black; }
+  .opportunity { break-inside: avoid; }
+}
+</style></head><body>
+<header class="mast"><div class="shell mast-inner">
+  <span class="brand"><span class="radar-mark" aria-hidden="true"></span>수주 레이더</span>
+  <span class="source">오프라인 샘플</span>
+</div></header>
+<main class="shell">
+  <header class="heading"><div><p class="eyebrow">회사 프로필 · 한결 디지털금융</p>
+    <h1>공고 우선순위</h1></div><p class="timestamp">분석 기준 <time datetime="2026-12-01T09:00:00+09:00">2026.12.01 09:00</time> 한국시간</p></header>
+  <dl class="metrics"><div><dt>검토 대상</dt><dd>11<small>건</small></dd></div>
+    <div><dt>3일 이내 마감 <small>검토 대상 중</small></dt><dd>2<small>건</small></dd></div>
+    <div><dt>부적합</dt><dd>9<small>건</small></dd></div></dl>
+  <section aria-labelledby="list-title"><div class="section-title"><h2 id="list-title">공고 목록</h2>
+    <span id="count" role="status" aria-live="polite">20건 표시</span></div>
+  <form class="filters" role="search">
+    <label>검색<input id="query" type="search" placeholder="공고명, 발주처, 키워드" autocomplete="off"></label>
+    <label>적합 여부<select id="state"><option value="">전체</option><option value="ranked">검토 대상</option><option value="excluded">부적합</option></select></label>
+    <label>공고 유형<select id="kind"><option value="">전체 유형</option><option value="bid">입찰공고</option><option value="prespec">사전규격</option><option value="support">지원사업</option></select></label>
+    <label>정렬<select id="sort"><option value="priority">기본 우선순위</option><option value="score">점수 높은 순</option><option value="deadline">마감 빠른 순</option><option value="budget">예산 큰 순</option></select></label>
+    <button type="reset">초기화</button>
+  </form>
+  <div class="columns" aria-hidden="true"><span>순위</span><span>공고 · 발주처</span><span>예산</span><span>마감 (한국시간)</span><span>점수</span><span></span></div>
+  <ul id="notices" class="notices">
+<li class="opportunity ranked" data-state="ranked" data-kind="bid"
+    data-order="0" data-score="97" data-deadline="1798009200" data-budget="360000000"
+    data-search="bid:R26BK99000001 금융권 UI/UX 개편을 위한 PMO 및 감리 대응 용역 (참가자격: 소프트웨어사업자) 한국자산관리공사 금융권 UI/UX PMO 감리 대응">
+  <details><summary>
+    <span class="rank" aria-label="1순위">1</span>
+    <span class="identity"><span class="meta"><span class="kind">입찰공고</span> 한국자산관리공사</span>
+      <strong>금융권 UI/UX 개편을 위한 PMO 및 감리 대응 용역 (참가자격: 소프트웨어사업자)</strong><span class="teaser">금융권 UI/UX·PMO·감리 대응 이력을 활용할 수 있고 예산도 선호 범위에 듭니다. 마감까지 22일</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>360,000,000원</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.12.23 16:00</span><small>22일 남음</small></span>
+    <span class="number"><span class="mobile-label">점수</span>97<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 bid:R26BK99000001 · 지역 별도 표기 없음</p>
+    <p>금융권 UI/UX·PMO·감리 대응 이력을 활용할 수 있고 예산도 선호 범위에 듭니다. 마감까지 22일</p><div class="tags" aria-label="일치 키워드"><span>금융권 UI/UX</span><span>PMO</span><span>감리 대응</span></div>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>20 / 20점</span></h4><p>360,000,000원 · 선호 예산 범위 내</p><blockquote>360000000</blockquote></section><section class="component"><h4>마감 여유 <span>15 / 15점</span></h4><p>마감까지 22일</p><blockquote>2026-12-23 16:00:00</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>15 / 15점</span></h4><p>선호 공고 유형 · 선호 사업 유형 · 선호 발주처</p><blockquote>일반용역</blockquote><blockquote>한국자산관리공사</blockquote></section><section class="component"><h4>수행이력 매칭 <span>25 / 25점</span></h4><p>일치 태그 · 금융권 UI/UX, PMO, 감리 대응</p><blockquote>금융권 UI/UX 개편을 위한 PMO 및 감리 대응 용역 (참가자격: 소프트웨어사업자)</blockquote></section><section class="component"><h4>자격요건 <span>15 / 15점</span></h4><p>공고에서 식별한 자격·인력 요건 충족</p><blockquote>금융권 UI/UX 개편을 위한 PMO 및 감리 대응 용역 (참가자격: 소프트웨어사업자)</blockquote></section><section class="component"><h4>경쟁 강도 추정 <span>7 / 10점</span></h4><p>경쟁 강도 낮음 추정 · 입찰공고 / 제한경쟁 / 단일예가</p><blockquote>제한경쟁</blockquote><blockquote>단일예가</blockquote></section></div>
+  </div></details>
+</li>
+<li class="opportunity ranked" data-state="ranked" data-kind="bid"
+    data-order="1" data-score="83.67" data-deadline="1797404400" data-budget="250000000"
+    data-search="bid:R26BK99000003 신용보증 서비스 금융권 UI/UX 고도화 및 PMO (참가자격: 중소기업) 신용보증기금 금융권 UI/UX PMO">
+  <details><summary>
+    <span class="rank" aria-label="2순위">2</span>
+    <span class="identity"><span class="meta"><span class="kind">입찰공고</span> 신용보증기금</span>
+      <strong>신용보증 서비스 금융권 UI/UX 고도화 및 PMO (참가자격: 중소기업)</strong><span class="teaser">금융권 UI/UX·PMO 이력을 활용할 수 있고 예산도 선호 범위에 듭니다. 마감까지 15일</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>250,000,000원</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.12.16 16:00</span><small>15일 남음</small></span>
+    <span class="number"><span class="mobile-label">점수</span>83.67<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 bid:R26BK99000003 · 지역 별도 표기 없음</p>
+    <p>금융권 UI/UX·PMO 이력을 활용할 수 있고 예산도 선호 범위에 듭니다. 마감까지 15일</p><div class="tags" aria-label="일치 키워드"><span>금융권 UI/UX</span><span>PMO</span></div>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>20 / 20점</span></h4><p>250,000,000원 · 선호 예산 범위 내</p><blockquote>250000000</blockquote></section><section class="component"><h4>마감 여유 <span>15 / 15점</span></h4><p>마감까지 15일</p><blockquote>2026-12-16 16:00:00</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>15 / 15점</span></h4><p>선호 공고 유형 · 선호 사업 유형 · 선호 발주처</p><blockquote>일반용역</blockquote><blockquote>신용보증기금</blockquote></section><section class="component"><h4>수행이력 매칭 <span>16.67 / 25점</span></h4><p>일치 태그 · 금융권 UI/UX, PMO</p><blockquote>신용보증 서비스 금융권 UI/UX 고도화 및 PMO (참가자격: 중소기업)</blockquote></section><section class="component"><h4>자격요건 <span>15 / 15점</span></h4><p>공고에서 식별한 자격·인력 요건 충족</p><blockquote>신용보증 서비스 금융권 UI/UX 고도화 및 PMO (참가자격: 중소기업)</blockquote></section><section class="component"><h4>경쟁 강도 추정 <span>2 / 10점</span></h4><p>경쟁 강도 높음 추정 · 입찰공고 / 일반경쟁 / 복수예가</p><blockquote>일반경쟁</blockquote><blockquote>복수예가</blockquote></section></div>
+  </div></details>
+</li>
+<li class="opportunity ranked" data-state="ranked" data-kind="prespec"
+    data-order="2" data-score="71.33" data-deadline="1797584400" data-budget="175000000"
+    data-search="prespec:R26BD99000001 금융권 UI/UX 고객 여정 분석 및 채널 개편 한국자산관리공사 금융권 UI/UX">
+  <details><summary>
+    <span class="rank" aria-label="3순위">3</span>
+    <span class="identity"><span class="meta"><span class="kind">사전규격</span> 한국자산관리공사</span>
+      <strong>금융권 UI/UX 고객 여정 분석 및 채널 개편</strong><span class="teaser">금융권 UI/UX 이력을 활용할 수 있고 예산도 선호 범위에 듭니다. 마감까지 17일</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>175,000,000원</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.12.18 18:00</span><small>17일 남음</small></span>
+    <span class="number"><span class="mobile-label">점수</span>71.33<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 prespec:R26BD99000001 · 지역 별도 표기 없음</p>
+    <p>금융권 UI/UX 이력을 활용할 수 있고 예산도 선호 범위에 듭니다. 마감까지 17일</p><div class="tags" aria-label="일치 키워드"><span>금융권 UI/UX</span></div>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>20 / 20점</span></h4><p>175,000,000원 · 선호 예산 범위 내</p><blockquote>175000000</blockquote></section><section class="component"><h4>마감 여유 <span>15 / 15점</span></h4><p>마감까지 17일</p><blockquote>2026-12-18 18:00:00</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>15 / 15점</span></h4><p>선호 공고 유형 · 선호 사업 유형 · 선호 발주처</p><blockquote>용역</blockquote><blockquote>한국자산관리공사</blockquote></section><section class="component"><h4>수행이력 매칭 <span>8.33 / 25점</span></h4><p>일치 태그 · 금융권 UI/UX</p><blockquote>금융권 UI/UX 고객 여정 분석 및 채널 개편</blockquote></section><section class="component"><h4>자격요건 <span>7.5 / 15점</span></h4><p>별도 자격·인력 요건 미확인 · 공고 상세 확인</p><blockquote>120</blockquote></section><section class="component"><h4>경쟁 강도 추정 <span>5.5 / 10점</span></h4><p>경쟁 강도 보통 추정 · 사전규격</p></section></div>
+  </div></details>
+</li>
+<li class="opportunity ranked" data-state="ranked" data-kind="bid"
+    data-order="3" data-score="64.5" data-deadline="1797922800" data-budget="140000000"
+    data-search="bid:R26BK99000002 항만 해양 데이터 플랫폼 센서 분석 및 이상 탐지 (참가자격: 소프트웨어사업자) 부산항만공사">
+  <details><summary>
+    <span class="rank" aria-label="4순위">4</span>
+    <span class="identity"><span class="meta"><span class="kind">입찰공고</span> 부산항만공사</span>
+      <strong>항만 해양 데이터 플랫폼 센서 분석 및 이상 탐지 (참가자격: 소프트웨어사업자)</strong><span class="teaser">예산이 선호 범위에 들어 수행 범위를 검토할 만합니다. 마감까지 21일</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>140,000,000원</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.12.22 16:00</span><small>21일 남음</small></span>
+    <span class="number"><span class="mobile-label">점수</span>64.5<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 bid:R26BK99000002 · 지역 별도 표기 없음</p>
+    <p>예산이 선호 범위에 들어 수행 범위를 검토할 만합니다. 마감까지 21일</p>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>20 / 20점</span></h4><p>140,000,000원 · 선호 예산 범위 내</p><blockquote>140000000</blockquote></section><section class="component"><h4>마감 여유 <span>15 / 15점</span></h4><p>마감까지 21일</p><blockquote>2026-12-22 16:00:00</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>7.5 / 15점</span></h4><p>선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름</p><blockquote>기술용역</blockquote><blockquote>부산항만공사</blockquote></section><section class="component"><h4>수행이력 매칭 <span>0 / 25점</span></h4><p>수행이력 일치 태그 없음</p></section><section class="component"><h4>자격요건 <span>15 / 15점</span></h4><p>공고에서 식별한 자격·인력 요건 충족</p><blockquote>항만 해양 데이터 플랫폼 센서 분석 및 이상 탐지 (참가자격: 소프트웨어사업자)</blockquote></section><section class="component"><h4>경쟁 강도 추정 <span>7 / 10점</span></h4><p>경쟁 강도 낮음 추정 · 입찰공고 / 제한경쟁 / 단일예가</p><blockquote>제한경쟁</blockquote><blockquote>단일예가</blockquote></section></div>
+  </div></details>
+</li>
+<li class="opportunity ranked" data-state="ranked" data-kind="prespec"
+    data-order="4" data-score="57.83" data-deadline="1796374800" data-budget="310000000"
+    data-search="prespec:R26BD99000005 차세대 학술정보 서비스 이전 PMO 한국교육학술정보원 PMO">
+  <details><summary>
+    <span class="rank" aria-label="5순위">5</span>
+    <span class="identity"><span class="meta"><span class="kind">사전규격</span> 한국교육학술정보원</span>
+      <strong>차세대 학술정보 서비스 이전 PMO</strong><span class="teaser">PMO 이력을 활용할 수 있고 예산도 선호 범위에 듭니다. 마감까지 3일</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>310,000,000원</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.12.04 18:00</span><small>3일 남음</small></span>
+    <span class="number"><span class="mobile-label">점수</span>57.83<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 prespec:R26BD99000005 · 지역 별도 표기 없음</p>
+    <p>PMO 이력을 활용할 수 있고 예산도 선호 범위에 듭니다. 마감까지 3일</p><div class="tags" aria-label="일치 키워드"><span>PMO</span></div>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>20 / 20점</span></h4><p>310,000,000원 · 선호 예산 범위 내</p><blockquote>310000000</blockquote></section><section class="component"><h4>마감 여유 <span>9 / 15점</span></h4><p>마감까지 3일</p><blockquote>2026-12-04 18:00:00</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>7.5 / 15점</span></h4><p>선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름</p><blockquote>용역</blockquote><blockquote>한국교육학술정보원</blockquote></section><section class="component"><h4>수행이력 매칭 <span>8.33 / 25점</span></h4><p>일치 태그 · PMO</p><blockquote>차세대 학술정보 서비스 이전 PMO</blockquote></section><section class="component"><h4>자격요건 <span>7.5 / 15점</span></h4><p>별도 자격·인력 요건 미확인 · 공고 상세 확인</p><blockquote>120</blockquote></section><section class="component"><h4>경쟁 강도 추정 <span>5.5 / 10점</span></h4><p>경쟁 강도 보통 추정 · 사전규격</p></section></div>
+  </div></details>
+</li>
+<li class="opportunity ranked" data-state="ranked" data-kind="prespec"
+    data-order="5" data-score="53.25" data-deadline="1796720400" data-budget="240000000"
+    data-search="prespec:R26BD99000003 공공 의료원 디지털 기록 보관 시스템 국립중앙의료원">
+  <details><summary>
+    <span class="rank" aria-label="6순위">6</span>
+    <span class="identity"><span class="meta"><span class="kind">사전규격</span> 국립중앙의료원</span>
+      <strong>공공 의료원 디지털 기록 보관 시스템</strong><span class="teaser">예산이 선호 범위에 들어 수행 범위를 검토할 만합니다. 마감까지 7일</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>240,000,000원</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.12.08 18:00</span><small>7일 남음</small></span>
+    <span class="number"><span class="mobile-label">점수</span>53.25<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 prespec:R26BD99000003 · 지역 별도 표기 없음</p>
+    <p>예산이 선호 범위에 들어 수행 범위를 검토할 만합니다. 마감까지 7일</p>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>20 / 20점</span></h4><p>240,000,000원 · 선호 예산 범위 내</p><blockquote>240000000</blockquote></section><section class="component"><h4>마감 여유 <span>12.75 / 15점</span></h4><p>마감까지 7일</p><blockquote>2026-12-08 18:00:00</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>7.5 / 15점</span></h4><p>선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름</p><blockquote>용역</blockquote><blockquote>국립중앙의료원</blockquote></section><section class="component"><h4>수행이력 매칭 <span>0 / 25점</span></h4><p>수행이력 일치 태그 없음</p></section><section class="component"><h4>자격요건 <span>7.5 / 15점</span></h4><p>별도 자격·인력 요건 미확인 · 공고 상세 확인</p><blockquote>120</blockquote></section><section class="component"><h4>경쟁 강도 추정 <span>5.5 / 10점</span></h4><p>경쟁 강도 보통 추정 · 사전규격</p></section></div>
+  </div></details>
+</li>
+<li class="opportunity ranked" data-state="ranked" data-kind="bid"
+    data-order="6" data-score="49.79" data-deadline="1797490800" data-budget="95000000"
+    data-search="bid:R26BK99000004 부두 안전 모니터링을 위한 해양 데이터 센서 분석 (참가자격: 중소기업) 부산항만공사">
+  <details><summary>
+    <span class="rank" aria-label="7순위">7</span>
+    <span class="identity"><span class="meta"><span class="kind">입찰공고</span> 부산항만공사</span>
+      <strong>부두 안전 모니터링을 위한 해양 데이터 센서 분석 (참가자격: 중소기업)</strong><span class="teaser">공고 원문에서 참여 조건과 수행 범위를 먼저 확인하세요. 마감까지 16일</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>95,000,000원</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.12.17 16:00</span><small>16일 남음</small></span>
+    <span class="number"><span class="mobile-label">점수</span>49.79<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 bid:R26BK99000004 · 지역 별도 표기 없음</p>
+    <p>공고 원문에서 참여 조건과 수행 범위를 먼저 확인하세요. 마감까지 16일</p>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>10.29 / 20점</span></h4><p>95,000,000원 · 선호 예산 하한 미달</p><blockquote>95000000</blockquote></section><section class="component"><h4>마감 여유 <span>15 / 15점</span></h4><p>마감까지 16일</p><blockquote>2026-12-17 16:00:00</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>7.5 / 15점</span></h4><p>선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름</p><blockquote>기술용역</blockquote><blockquote>부산항만공사</blockquote></section><section class="component"><h4>수행이력 매칭 <span>0 / 25점</span></h4><p>수행이력 일치 태그 없음</p></section><section class="component"><h4>자격요건 <span>15 / 15점</span></h4><p>공고에서 식별한 자격·인력 요건 충족</p><blockquote>부두 안전 모니터링을 위한 해양 데이터 센서 분석 (참가자격: 중소기업)</blockquote></section><section class="component"><h4>경쟁 강도 추정 <span>2 / 10점</span></h4><p>경쟁 강도 높음 추정 · 입찰공고 / 일반경쟁 / 복수예가</p><blockquote>일반경쟁</blockquote><blockquote>복수예가</blockquote></section></div>
+  </div></details>
+</li>
+<li class="opportunity ranked" data-state="ranked" data-kind="support"
+    data-order="7" data-score="48.58" data-deadline="1797087599" data-budget=""
+    data-search="support:990002 서울 핀테크 서비스 사용성 개선 지원 서울경제진흥원 금융권 UI/UX">
+  <details><summary>
+    <span class="rank" aria-label="8순위">8</span>
+    <span class="identity"><span class="meta"><span class="kind">지원사업</span> 서울경제진흥원</span>
+      <strong>서울 핀테크 서비스 사용성 개선 지원</strong><span class="teaser">금융권 UI/UX 이력을 활용할 수 있습니다. 마감까지 11일</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>미공개</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.12.12 23:59</span><small>11일 남음</small></span>
+    <span class="number"><span class="mobile-label">점수</span>48.58<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 support:990002 · 지역 서울특별시</p>
+    <p>금융권 UI/UX 이력을 활용할 수 있습니다. 마감까지 11일</p><div class="tags" aria-label="일치 키워드"><span>금융권 UI/UX</span></div>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>8 / 20점</span></h4><p>예산 미공개 · 원문 확인</p></section><section class="component"><h4>마감 여유 <span>12.75 / 15점</span></h4><p>마감까지 11일</p><blockquote>20261212</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>0 / 15점</span></h4><p>선호 유형과 다름 · 선호 사업 유형과 다름 · 선호 발주처와 다름</p><blockquote>사업화</blockquote><blockquote>서울경제진흥원</blockquote></section><section class="component"><h4>수행이력 매칭 <span>8.33 / 25점</span></h4><p>일치 태그 · 금융권 UI/UX</p><blockquote>금융권 UI/UX 개선에 필요한 사용성 평가와 기업별 디자인 상담을 지원합니다.</blockquote></section><section class="component"><h4>자격요건 <span>15 / 15점</span></h4><p>공고에서 식별한 자격·인력 요건 충족</p><blockquote>참가자격: 중소기업.</blockquote><blockquote>서울특별시</blockquote><blockquote>수행기간: 60일.</blockquote></section><section class="component"><h4>경쟁 강도 추정 <span>4.5 / 10점</span></h4><p>경쟁 강도 보통 추정 · 지원사업</p></section></div>
+  </div></details>
+</li>
+<li class="opportunity ranked" data-state="ranked" data-kind="prespec"
+    data-order="8" data-score="45.17" data-deadline="1796720400" data-budget="110000000"
+    data-search="prespec:R26BD99000002 해양 데이터 수집 장치 품질관리 방안 연구 국립해양조사원">
+  <details><summary>
+    <span class="rank" aria-label="9순위">9</span>
+    <span class="identity"><span class="meta"><span class="kind">사전규격</span> 국립해양조사원</span>
+      <strong>해양 데이터 수집 장치 품질관리 방안 연구</strong><span class="teaser">공고 원문에서 참여 조건과 수행 범위를 먼저 확인하세요. 마감까지 7일</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>110,000,000원</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.12.08 18:00</span><small>7일 남음</small></span>
+    <span class="number"><span class="mobile-label">점수</span>45.17<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 prespec:R26BD99000002 · 지역 별도 표기 없음</p>
+    <p>공고 원문에서 참여 조건과 수행 범위를 먼저 확인하세요. 마감까지 7일</p>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>11.92 / 20점</span></h4><p>110,000,000원 · 선호 예산 하한 미달</p><blockquote>110000000</blockquote></section><section class="component"><h4>마감 여유 <span>12.75 / 15점</span></h4><p>마감까지 7일</p><blockquote>2026-12-08 18:00:00</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>7.5 / 15점</span></h4><p>선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름</p><blockquote>용역</blockquote><blockquote>국립해양조사원</blockquote></section><section class="component"><h4>수행이력 매칭 <span>0 / 25점</span></h4><p>수행이력 일치 태그 없음</p></section><section class="component"><h4>자격요건 <span>7.5 / 15점</span></h4><p>별도 자격·인력 요건 미확인 · 공고 상세 확인</p><blockquote>120</blockquote></section><section class="component"><h4>경쟁 강도 추정 <span>5.5 / 10점</span></h4><p>경쟁 강도 보통 추정 · 사전규격</p></section></div>
+  </div></details>
+</li>
+<li class="opportunity ranked" data-state="ranked" data-kind="bid"
+    data-order="9" data-score="41.5" data-deadline="1796281200" data-budget="125000000"
+    data-search="bid:R26BK99000005 도서관 통합검색 화면 접근성 개선 경기도도서관">
+  <details><summary>
+    <span class="rank" aria-label="10순위">10</span>
+    <span class="identity"><span class="meta"><span class="kind">입찰공고</span> 경기도도서관</span>
+      <strong>도서관 통합검색 화면 접근성 개선</strong><span class="teaser">예산이 선호 범위에 들어 수행 범위를 검토할 만합니다. 마감까지 2일</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>125,000,000원</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.12.03 16:00</span><small>2일 남음</small></span>
+    <span class="number"><span class="mobile-label">점수</span>41.5<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 bid:R26BK99000005 · 지역 별도 표기 없음</p>
+    <p>예산이 선호 범위에 들어 수행 범위를 검토할 만합니다. 마감까지 2일</p>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>20 / 20점</span></h4><p>125,000,000원 · 선호 예산 범위 내</p><blockquote>125000000</blockquote></section><section class="component"><h4>마감 여유 <span>4.5 / 15점</span></h4><p>마감까지 2일</p><blockquote>2026-12-03 16:00:00</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>7.5 / 15점</span></h4><p>선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름</p><blockquote>일반용역</blockquote><blockquote>경기도도서관</blockquote></section><section class="component"><h4>수행이력 매칭 <span>0 / 25점</span></h4><p>수행이력 일치 태그 없음</p></section><section class="component"><h4>자격요건 <span>7.5 / 15점</span></h4><p>별도 자격·인력 요건 미확인 · 공고 상세 확인</p></section><section class="component"><h4>경쟁 강도 추정 <span>2 / 10점</span></h4><p>경쟁 강도 높음 추정 · 입찰공고 / 일반경쟁 / 복수예가</p><blockquote>일반경쟁</blockquote><blockquote>복수예가</blockquote></section></div>
+  </div></details>
+</li>
+<li class="opportunity ranked" data-state="ranked" data-kind="bid"
+    data-order="10" data-score="37.4" data-deadline="1796972400" data-budget="980000000"
+    data-search="bid:R26BK99000010 시민 행정 포털 통합 운영 및 인프라 교체 서울특별시">
+  <details><summary>
+    <span class="rank" aria-label="11순위">11</span>
+    <span class="identity"><span class="meta"><span class="kind">입찰공고</span> 서울특별시</span>
+      <strong>시민 행정 포털 통합 운영 및 인프라 교체</strong><span class="teaser">공고 원문에서 참여 조건과 수행 범위를 먼저 확인하세요. 마감까지 10일</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>980,000,000원</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.12.11 16:00</span><small>10일 남음</small></span>
+    <span class="number"><span class="mobile-label">점수</span>37.4<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 bid:R26BK99000010 · 지역 별도 표기 없음</p>
+    <p>공고 원문에서 참여 조건과 수행 범위를 먼저 확인하세요. 마감까지 10일</p>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>7.65 / 20점</span></h4><p>980,000,000원 · 선호 예산 상한 초과</p><blockquote>980000000</blockquote></section><section class="component"><h4>마감 여유 <span>12.75 / 15점</span></h4><p>마감까지 10일</p><blockquote>2026-12-11 16:00:00</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>7.5 / 15점</span></h4><p>선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름</p><blockquote>일반용역</blockquote><blockquote>서울특별시</blockquote></section><section class="component"><h4>수행이력 매칭 <span>0 / 25점</span></h4><p>수행이력 일치 태그 없음</p></section><section class="component"><h4>자격요건 <span>7.5 / 15점</span></h4><p>별도 자격·인력 요건 미확인 · 공고 상세 확인</p></section><section class="component"><h4>경쟁 강도 추정 <span>2 / 10점</span></h4><p>경쟁 강도 높음 추정 · 입찰공고 / 일반경쟁 / 복수예가</p><blockquote>일반경쟁</blockquote><blockquote>복수예가</blockquote></section></div>
+  </div></details>
+</li>
+<li class="opportunity excluded" data-state="excluded" data-kind="bid"
+    data-order="11" data-score="56.33" data-deadline="1795762800" data-budget="170000000"
+    data-search="bid:R26BK99000006 금융권 UI/UX 사용자 조사 및 정보구조 설계 신용보증기금 금융권 UI/UX 접수 마감 시각 경과">
+  <details><summary>
+    <span class="rank" aria-label="부적합">제외</span>
+    <span class="identity"><span class="meta"><span class="kind">입찰공고</span> 신용보증기금</span>
+      <strong>금융권 UI/UX 사용자 조사 및 정보구조 설계</strong><span class="teaser">접수 마감 시각 경과</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>170,000,000원</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.11.27 16:00</span><small>4일 지남</small></span>
+    <span class="number"><span class="mobile-label">점수</span>56.33<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 bid:R26BK99000006 · 지역 별도 표기 없음</p>
+    <p>검토 제외 · 접수 마감 시각 경과</p><div class="tags" aria-label="일치 키워드"><span>금융권 UI/UX</span></div>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>20 / 20점</span></h4><p>170,000,000원 · 선호 예산 범위 내</p><blockquote>170000000</blockquote></section><section class="component"><h4>마감 여유 <span>0 / 15점</span></h4><p>접수 마감 시각 경과</p><blockquote>2026-11-27 16:00:00</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>15 / 15점</span></h4><p>선호 공고 유형 · 선호 사업 유형 · 선호 발주처</p><blockquote>일반용역</blockquote><blockquote>신용보증기금</blockquote></section><section class="component"><h4>수행이력 매칭 <span>8.33 / 25점</span></h4><p>일치 태그 · 금융권 UI/UX</p><blockquote>금융권 UI/UX 사용자 조사 및 정보구조 설계</blockquote></section><section class="component"><h4>자격요건 <span>7.5 / 15점</span></h4><p>별도 자격·인력 요건 미확인 · 공고 상세 확인</p></section><section class="component"><h4>경쟁 강도 추정 <span>5.5 / 10점</span></h4><p>경쟁 강도 보통 추정 · 입찰공고 / 제한경쟁 / 복수예가</p><blockquote>제한경쟁</blockquote><blockquote>복수예가</blockquote></section></div>
+  </div></details>
+</li>
+<li class="opportunity excluded" data-state="excluded" data-kind="bid"
+    data-order="12" data-score="48" data-deadline="1797663600" data-budget="130000000"
+    data-search="bid:R26BK99000008 도시철도 조명 설비 점검 (참가자격: 전기공사업) 서울교통공사 자격 미달 · 전기공사업">
+  <details><summary>
+    <span class="rank" aria-label="부적합">제외</span>
+    <span class="identity"><span class="meta"><span class="kind">입찰공고</span> 서울교통공사</span>
+      <strong>도시철도 조명 설비 점검 (참가자격: 전기공사업)</strong><span class="teaser">자격 미달 · 전기공사업</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>130,000,000원</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.12.19 16:00</span><small>18일 남음</small></span>
+    <span class="number"><span class="mobile-label">점수</span>48<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 bid:R26BK99000008 · 지역 별도 표기 없음</p>
+    <p>검토 제외 · 자격 미달 · 전기공사업</p>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>20 / 20점</span></h4><p>130,000,000원 · 선호 예산 범위 내</p><blockquote>130000000</blockquote></section><section class="component"><h4>마감 여유 <span>15 / 15점</span></h4><p>마감까지 18일</p><blockquote>2026-12-19 16:00:00</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>7.5 / 15점</span></h4><p>선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름</p><blockquote>기술용역</blockquote><blockquote>서울교통공사</blockquote></section><section class="component"><h4>수행이력 매칭 <span>0 / 25점</span></h4><p>수행이력 일치 태그 없음</p></section><section class="component"><h4>자격요건 <span>0 / 15점</span></h4><p>자격 미달 · 전기공사업</p><blockquote>도시철도 조명 설비 점검 (참가자격: 전기공사업)</blockquote></section><section class="component"><h4>경쟁 강도 추정 <span>5.5 / 10점</span></h4><p>경쟁 강도 보통 추정 · 입찰공고 / 제한경쟁 / 복수예가</p><blockquote>제한경쟁</blockquote><blockquote>복수예가</blockquote></section></div>
+  </div></details>
+</li>
+<li class="opportunity excluded" data-state="excluded" data-kind="bid"
+    data-order="13" data-score="42.29" data-deadline="1798441200" data-budget="95000000"
+    data-search="bid:R26BK99000009 항만 센서 분석 시범 운영 울산항만공사 공고 취소">
+  <details><summary>
+    <span class="rank" aria-label="부적합">제외</span>
+    <span class="identity"><span class="meta"><span class="kind">입찰공고</span> 울산항만공사</span>
+      <strong>항만 센서 분석 시범 운영</strong><span class="teaser">공고 취소</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>95,000,000원</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.12.28 16:00</span><small>27일 남음</small></span>
+    <span class="number"><span class="mobile-label">점수</span>42.29<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 bid:R26BK99000009 · 지역 별도 표기 없음</p>
+    <p>검토 제외 · 공고 취소</p>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>10.29 / 20점</span></h4><p>95,000,000원 · 선호 예산 하한 미달</p><blockquote>95000000</blockquote></section><section class="component"><h4>마감 여유 <span>15 / 15점</span></h4><p>마감까지 27일</p><blockquote>2026-12-28 16:00:00</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>7.5 / 15점</span></h4><p>선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름</p><blockquote>기술용역</blockquote><blockquote>울산항만공사</blockquote></section><section class="component"><h4>수행이력 매칭 <span>0 / 25점</span></h4><p>수행이력 일치 태그 없음</p></section><section class="component"><h4>자격요건 <span>7.5 / 15점</span></h4><p>별도 자격·인력 요건 미확인 · 공고 상세 확인</p></section><section class="component"><h4>경쟁 강도 추정 <span>2 / 10점</span></h4><p>경쟁 강도 높음 추정 · 입찰공고 / 일반경쟁 / 복수예가</p><blockquote>일반경쟁</blockquote><blockquote>복수예가</blockquote></section></div>
+  </div></details>
+</li>
+<li class="opportunity excluded" data-state="excluded" data-kind="bid"
+    data-order="14" data-score="36.67" data-deadline="1797836400" data-budget="80000000"
+    data-search="bid:R26BK99000007 제주 공공자전거 이용 현황 조사 (지역제한: 제주특별자치도) 제주특별자치도 지역 제한 · 제주특별자치도">
+  <details><summary>
+    <span class="rank" aria-label="부적합">제외</span>
+    <span class="identity"><span class="meta"><span class="kind">입찰공고</span> 제주특별자치도</span>
+      <strong>제주 공공자전거 이용 현황 조사 (지역제한: 제주특별자치도)</strong><span class="teaser">지역 제한 · 제주특별자치도</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>80,000,000원</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.12.21 16:00</span><small>20일 남음</small></span>
+    <span class="number"><span class="mobile-label">점수</span>36.67<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 bid:R26BK99000007 · 지역 제주특별자치도</p>
+    <p>검토 제외 · 지역 제한 · 제주특별자치도</p>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>8.67 / 20점</span></h4><p>80,000,000원 · 선호 예산 하한 미달</p><blockquote>80000000</blockquote></section><section class="component"><h4>마감 여유 <span>15 / 15점</span></h4><p>마감까지 20일</p><blockquote>2026-12-21 16:00:00</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>7.5 / 15점</span></h4><p>선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름</p><blockquote>일반용역</blockquote><blockquote>제주특별자치도</blockquote></section><section class="component"><h4>수행이력 매칭 <span>0 / 25점</span></h4><p>수행이력 일치 태그 없음</p></section><section class="component"><h4>자격요건 <span>0 / 15점</span></h4><p>지역 제한 · 제주특별자치도</p><blockquote>제주 공공자전거 이용 현황 조사 (지역제한: 제주특별자치도)</blockquote></section><section class="component"><h4>경쟁 강도 추정 <span>5.5 / 10점</span></h4><p>경쟁 강도 보통 추정 · 입찰공고 / 제한경쟁 / 복수예가</p><blockquote>제한경쟁</blockquote><blockquote>복수예가</blockquote></section></div>
+  </div></details>
+</li>
+<li class="opportunity excluded" data-state="excluded" data-kind="prespec"
+    data-order="15" data-score="28.3" data-deadline="1796029200" data-budget="72000000"
+    data-search="prespec:R26BD99000004 지역 박물관 온라인 전시 설계 국립중앙박물관 접수 마감 시각 경과">
+  <details><summary>
+    <span class="rank" aria-label="부적합">제외</span>
+    <span class="identity"><span class="meta"><span class="kind">사전규격</span> 국립중앙박물관</span>
+      <strong>지역 박물관 온라인 전시 설계</strong><span class="teaser">접수 마감 시각 경과</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>72,000,000원</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.11.30 18:00</span><small>1일 지남</small></span>
+    <span class="number"><span class="mobile-label">점수</span>28.3<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 prespec:R26BD99000004 · 지역 별도 표기 없음</p>
+    <p>검토 제외 · 접수 마감 시각 경과</p>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>7.8 / 20점</span></h4><p>72,000,000원 · 선호 예산 하한 미달</p><blockquote>72000000</blockquote></section><section class="component"><h4>마감 여유 <span>0 / 15점</span></h4><p>접수 마감 시각 경과</p><blockquote>2026-11-30 18:00:00</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>7.5 / 15점</span></h4><p>선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름</p><blockquote>용역</blockquote><blockquote>국립중앙박물관</blockquote></section><section class="component"><h4>수행이력 매칭 <span>0 / 25점</span></h4><p>수행이력 일치 태그 없음</p></section><section class="component"><h4>자격요건 <span>7.5 / 15점</span></h4><p>별도 자격·인력 요건 미확인 · 공고 상세 확인</p><blockquote>120</blockquote></section><section class="component"><h4>경쟁 강도 추정 <span>5.5 / 10점</span></h4><p>경쟁 강도 보통 추정 · 사전규격</p></section></div>
+  </div></details>
+</li>
+<li class="opportunity excluded" data-state="excluded" data-kind="support"
+    data-order="16" data-score="27.5" data-deadline="1797778799" data-budget=""
+    data-search="support:990001 항만 기술 창업기업 실증 모집 부산테크노파크 자격 미달 · 창업기업 인력 미달 · 데이터 분석가 2명 필요, 0명 보유 지역 제한 · 부산광역시">
+  <details><summary>
+    <span class="rank" aria-label="부적합">제외</span>
+    <span class="identity"><span class="meta"><span class="kind">지원사업</span> 부산테크노파크</span>
+      <strong>항만 기술 창업기업 실증 모집</strong><span class="teaser">자격 미달 · 창업기업 · 인력 미달 · 데이터 분석가 2명 필요, 0명 보유 · 지역 제한 · 부산광역시</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>미공개</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.12.20 23:59</span><small>19일 남음</small></span>
+    <span class="number"><span class="mobile-label">점수</span>27.5<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 support:990001 · 지역 부산광역시</p>
+    <p>검토 제외 · 자격 미달 · 창업기업 / 인력 미달 · 데이터 분석가 2명 필요, 0명 보유 / 지역 제한 · 부산광역시</p>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>8 / 20점</span></h4><p>예산 미공개 · 원문 확인</p></section><section class="component"><h4>마감 여유 <span>15 / 15점</span></h4><p>마감까지 19일</p><blockquote>20261220</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>0 / 15점</span></h4><p>선호 유형과 다름 · 선호 사업 유형과 다름 · 선호 발주처와 다름</p><blockquote>기술개발</blockquote><blockquote>부산테크노파크</blockquote></section><section class="component"><h4>수행이력 매칭 <span>0 / 25점</span></h4><p>수행이력 일치 태그 없음</p></section><section class="component"><h4>자격요건 <span>0 / 15점</span></h4><p>자격 미달 · 창업기업 / 인력 미달 · 데이터 분석가 2명 필요, 0명 보유 / 지역 제한 · 부산광역시</p><blockquote>참가자격: 창업기업.</blockquote><blockquote>필수인력: 데이터 분석가 2명.</blockquote><blockquote>부산광역시</blockquote><blockquote>수행기간: 90일.</blockquote></section><section class="component"><h4>경쟁 강도 추정 <span>4.5 / 10점</span></h4><p>경쟁 강도 보통 추정 · 지원사업</p></section></div>
+  </div></details>
+</li>
+<li class="opportunity excluded" data-state="excluded" data-kind="support"
+    data-order="17" data-score="27.5" data-deadline="1798556399" data-budget=""
+    data-search="support:990003 공공데이터 품질 진단 전문가 파견 지원 경기테크노파크 인력 미달 · 데이터 분석가 5명 필요, 0명 보유">
+  <details><summary>
+    <span class="rank" aria-label="부적합">제외</span>
+    <span class="identity"><span class="meta"><span class="kind">지원사업</span> 경기테크노파크</span>
+      <strong>공공데이터 품질 진단 전문가 파견 지원</strong><span class="teaser">인력 미달 · 데이터 분석가 5명 필요, 0명 보유</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>미공개</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.12.29 23:59</span><small>28일 남음</small></span>
+    <span class="number"><span class="mobile-label">점수</span>27.5<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 support:990003 · 지역 별도 표기 없음</p>
+    <p>검토 제외 · 인력 미달 · 데이터 분석가 5명 필요, 0명 보유</p>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>8 / 20점</span></h4><p>예산 미공개 · 원문 확인</p></section><section class="component"><h4>마감 여유 <span>15 / 15점</span></h4><p>마감까지 28일</p><blockquote>20261229</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>0 / 15점</span></h4><p>선호 유형과 다름 · 선호 사업 유형과 다름 · 선호 발주처와 다름</p><blockquote>사업화</blockquote><blockquote>경기테크노파크</blockquote></section><section class="component"><h4>수행이력 매칭 <span>0 / 25점</span></h4><p>수행이력 일치 태그 없음</p></section><section class="component"><h4>자격요건 <span>0 / 15점</span></h4><p>인력 미달 · 데이터 분석가 5명 필요, 0명 보유</p><blockquote>참가자격: 중소기업.</blockquote><blockquote>필수인력: 데이터 분석가 5명.</blockquote></section><section class="component"><h4>경쟁 강도 추정 <span>4.5 / 10점</span></h4><p>경쟁 강도 보통 추정 · 지원사업</p></section></div>
+  </div></details>
+</li>
+<li class="opportunity excluded" data-state="excluded" data-kind="support"
+    data-order="18" data-score="27.5" data-deadline="1798642799" data-budget=""
+    data-search="support:990004 창업기업 공동 실증 연구 지원 창업진흥원 자격 미달 · 창업기업 수행 가능 기간 초과 · 365일 필요, 최대 240일">
+  <details><summary>
+    <span class="rank" aria-label="부적합">제외</span>
+    <span class="identity"><span class="meta"><span class="kind">지원사업</span> 창업진흥원</span>
+      <strong>창업기업 공동 실증 연구 지원</strong><span class="teaser">자격 미달 · 창업기업 · 수행 가능 기간 초과 · 365일 필요, 최대 240일</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>미공개</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.12.30 23:59</span><small>29일 남음</small></span>
+    <span class="number"><span class="mobile-label">점수</span>27.5<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 support:990004 · 지역 별도 표기 없음</p>
+    <p>검토 제외 · 자격 미달 · 창업기업 / 수행 가능 기간 초과 · 365일 필요, 최대 240일</p>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>8 / 20점</span></h4><p>예산 미공개 · 원문 확인</p></section><section class="component"><h4>마감 여유 <span>15 / 15점</span></h4><p>마감까지 29일</p><blockquote>20261230</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>0 / 15점</span></h4><p>선호 유형과 다름 · 선호 사업 유형과 다름 · 선호 발주처와 다름</p><blockquote>기술개발</blockquote><blockquote>창업진흥원</blockquote></section><section class="component"><h4>수행이력 매칭 <span>0 / 25점</span></h4><p>수행이력 일치 태그 없음</p></section><section class="component"><h4>자격요건 <span>0 / 15점</span></h4><p>자격 미달 · 창업기업 / 수행 가능 기간 초과 · 365일 필요, 최대 240일</p><blockquote>참가자격: 창업기업.</blockquote><blockquote>수행기간: 365일.</blockquote></section><section class="component"><h4>경쟁 강도 추정 <span>4.5 / 10점</span></h4><p>경쟁 강도 보통 추정 · 지원사업</p></section></div>
+  </div></details>
+</li>
+<li class="opportunity excluded" data-state="excluded" data-kind="support"
+    data-order="19" data-score="12.5" data-deadline="1795877999" data-budget=""
+    data-search="support:990005 예비 창업자 기초 멘토링 부산창조경제혁신센터 지역 제한 · 부산광역시 접수 마감">
+  <details><summary>
+    <span class="rank" aria-label="부적합">제외</span>
+    <span class="identity"><span class="meta"><span class="kind">지원사업</span> 부산창조경제혁신센터</span>
+      <strong>예비 창업자 기초 멘토링</strong><span class="teaser">지역 제한 · 부산광역시 · 접수 마감</span></span>
+    <span class="field"><span class="mobile-label">예산</span><span>미공개</span></span>
+    <span class="field"><span class="mobile-label">마감</span><span>2026.11.28 23:59</span><small>3일 지남</small></span>
+    <span class="number"><span class="mobile-label">점수</span>12.5<small>점</small></span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="detail"><div class="detail-header"><h3>평가 근거</h3></div>
+    <p class="identifiers">공고 번호 support:990005 · 지역 부산광역시</p>
+    <p>검토 제외 · 지역 제한 · 부산광역시 / 접수 마감</p>
+    <div class="components"><section class="component"><h4>예산 적합도 <span>8 / 20점</span></h4><p>예산 미공개 · 원문 확인</p></section><section class="component"><h4>마감 여유 <span>0 / 15점</span></h4><p>접수 마감 시각 경과</p><blockquote>20261128</blockquote></section><section class="component"><h4>사업 유형·발주처 <span>0 / 15점</span></h4><p>선호 유형과 다름 · 선호 사업 유형과 다름 · 선호 발주처와 다름</p><blockquote>멘토링ㆍ컨설팅ㆍ교육</blockquote><blockquote>부산창조경제혁신센터</blockquote></section><section class="component"><h4>수행이력 매칭 <span>0 / 25점</span></h4><p>수행이력 일치 태그 없음</p></section><section class="component"><h4>자격요건 <span>0 / 15점</span></h4><p>지역 제한 · 부산광역시</p><blockquote>부산광역시</blockquote></section><section class="component"><h4>경쟁 강도 추정 <span>4.5 / 10점</span></h4><p>경쟁 강도 보통 추정 · 지원사업</p></section></div>
+  </div></details>
+</li></ul>
+  <p id="empty" class="empty" hidden>표시할 공고가 없습니다.</p>
+  </section>
+</main><script>(() => {
+  "use strict";
+  const form = document.querySelector(".filters");
+  const controls = Object.fromEntries(
+    Array.from(form.querySelectorAll("select, input"), (field) => [field.id, field])
+  );
+  const list = document.querySelector("#notices");
+  const items = Array.from(list.children);
+  const count = document.querySelector("#count");
+  const empty = document.querySelector("#empty");
+  const normalize = (text) => text.normalize("NFKC").toLocaleLowerCase("ko-KR").trim();
+
+  function compare(left, right, field) {
+    const initialOrder = Number(left.order) - Number(right.order);
+    if (field === "priority") return initialOrder;
+    const a = left[field];
+    const b = right[field];
+    if (a === "" && b === "") return initialOrder;
+    if (a === "") return 1;
+    if (b === "") return -1;
+    const difference = Number(a) - Number(b);
+    return (field === "deadline" ? difference : -difference) || initialOrder;
+  }
+
+  function refresh() {
+    const query = normalize(controls.query.value);
+    const state = controls.state.value;
+    const kind = controls.kind.value;
+    const result = document.createDocumentFragment();
+    items.sort((a, b) => compare(a.dataset, b.dataset, controls.sort.value));
+    let shown = 0;
+    for (const item of items) {
+      const row = item.dataset;
+      item.hidden = Boolean(
+        (state && row.state !== state) || (kind && row.kind !== kind) ||
+        (query && !normalize(row.search).includes(query))
+      );
+      if (!item.hidden) shown++;
+      result.appendChild(item);
+    }
+    list.appendChild(result);
+    count.textContent = shown + "건 표시";
+    empty.hidden = shown !== 0;
+  }
+
+  form.addEventListener("submit", (event) => event.preventDefault());
+  controls.query.addEventListener("input", refresh);
+  for (const field of [controls.state, controls.kind, controls.sort]) {
+    field.addEventListener("change", refresh);
+  }
+  form.addEventListener("reset", () => setTimeout(refresh, 0));
+})();
+</script></body></html>

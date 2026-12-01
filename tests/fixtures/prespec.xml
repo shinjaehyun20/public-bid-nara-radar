@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='utf-8'?>
+<response>
+  <header>
+    <resultCode>00</resultCode>
+    <resultMsg>정상</resultMsg>
+  </header>
+  <body>
+    <items>
+      <item>
+        <bfSpecRgstNo>R26BD99000001</bfSpecRgstNo>
+        <bsnsDivNm>용역</bsnsDivNm>
+        <prdctClsfcNoNm>금융권 UI/UX 고객 여정 분석 및 채널 개편</prdctClsfcNoNm>
+        <orderInsttNm>한국자산관리공사</orderInsttNm>
+        <rlDminsttNm>한국자산관리공사</rlDminsttNm>
+        <dlvrDaynum>120</dlvrDaynum>
+        <rgstDt>2026-11-26 09:00:00</rgstDt>
+        <opninRgstClseDt>2026-12-18 18:00:00</opninRgstClseDt>
+        <asignBdgtAmt>175000000</asignBdgtAmt>
+        <swBizObjYn>Y</swBizObjYn>
+        <specDocFileUrl1 />
+      </item>
+      <item>
+        <bfSpecRgstNo>R26BD99000002</bfSpecRgstNo>
+        <bsnsDivNm>용역</bsnsDivNm>
+        <prdctClsfcNoNm>해양 데이터 수집 장치 품질관리 방안 연구</prdctClsfcNoNm>
+        <orderInsttNm>국립해양조사원</orderInsttNm>
+        <rlDminsttNm>국립해양조사원</rlDminsttNm>
+        <dlvrDaynum>120</dlvrDaynum>
+        <rgstDt>2026-11-26 09:00:00</rgstDt>
+        <opninRgstClseDt>2026-12-08 18:00:00</opninRgstClseDt>
+        <asignBdgtAmt>110000000</asignBdgtAmt>
+        <swBizObjYn>Y</swBizObjYn>
+        <specDocFileUrl1 />
+      </item>
+      <item>
+        <bfSpecRgstNo>R26BD99000003</bfSpecRgstNo>
+        <bsnsDivNm>용역</bsnsDivNm>
+        <prdctClsfcNoNm>공공 의료원 디지털 기록 보관 시스템</prdctClsfcNoNm>
+        <orderInsttNm>국립중앙의료원</orderInsttNm>
+        <rlDminsttNm>국립중앙의료원</rlDminsttNm>
+        <dlvrDaynum>120</dlvrDaynum>
+        <rgstDt>2026-11-26 09:00:00</rgstDt>
+        <opninRgstClseDt>2026-12-08 18:00:00</opninRgstClseDt>
+        <asignBdgtAmt>240000000</asignBdgtAmt>
+        <swBizObjYn>Y</swBizObjYn>
+        <specDocFileUrl1 />
+      </item>
+      <item>
+        <bfSpecRgstNo>R26BD99000004</bfSpecRgstNo>
+        <bsnsDivNm>용역</bsnsDivNm>
+        <prdctClsfcNoNm>지역 박물관 온라인 전시 설계</prdctClsfcNoNm>
+        <orderInsttNm>국립중앙박물관</orderInsttNm>
+        <rlDminsttNm>국립중앙박물관</rlDminsttNm>
+        <dlvrDaynum>120</dlvrDaynum>
+        <rgstDt>2026-11-26 09:00:00</rgstDt>
+        <opninRgstClseDt>2026-11-30 18:00:00</opninRgstClseDt>
+        <asignBdgtAmt>72000000</asignBdgtAmt>
+        <swBizObjYn>Y</swBizObjYn>
+        <specDocFileUrl1 />
+      </item>
+      <item>
+        <bfSpecRgstNo>R26BD99000005</bfSpecRgstNo>
+        <bsnsDivNm>용역</bsnsDivNm>
+        <prdctClsfcNoNm>차세대 학술정보 서비스 이전 PMO</prdctClsfcNoNm>
+        <orderInsttNm>한국교육학술정보원</orderInsttNm>
+        <rlDminsttNm>한국교육학술정보원</rlDminsttNm>
+        <dlvrDaynum>120</dlvrDaynum>
+        <rgstDt>2026-11-26 09:00:00</rgstDt>
+        <opninRgstClseDt>2026-12-04 18:00:00</opninRgstClseDt>
+        <asignBdgtAmt>310000000</asignBdgtAmt>
+        <swBizObjYn>Y</swBizObjYn>
+        <specDocFileUrl1 />
+      </item>
+    </items>
+    <numOfRows>100</numOfRows>
+    <pageNo>1</pageNo>
+    <totalCount>5</totalCount>
+  </body>
+</response>
