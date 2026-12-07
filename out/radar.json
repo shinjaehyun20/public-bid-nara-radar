@@ -1,0 +1,1699 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-01T09:00:00+09:00",
+  "profile": "한결 디지털금융",
+  "source": "fixtures",
+  "top_n": 5,
+  "ranked": [
+    {
+      "id": "bid:R26BK99000001",
+      "kind": "bid",
+      "title": "금융권 UI/UX 개편을 위한 PMO 및 감리 대응 용역 (참가자격: 소프트웨어사업자)",
+      "agency": "한국자산관리공사",
+      "deadline": "2026-12-23T16:00:00+09:00",
+      "budget": 360000000,
+      "status": "open",
+      "regions": [],
+      "project_type": "일반용역",
+      "source_texts": [
+        "금융권 UI/UX 개편을 위한 PMO 및 감리 대응 용역 (참가자격: 소프트웨어사업자)",
+        "360000000",
+        "2026-12-23 16:00:00",
+        "일반용역",
+        "한국자산관리공사",
+        "제한경쟁",
+        "단일예가",
+        "등록공고"
+      ],
+      "url": "",
+      "revision": "000",
+      "method": "제한경쟁",
+      "price_method": "단일예가",
+      "qualifications": [
+        "소프트웨어사업자"
+      ],
+      "staff": {},
+      "duration_days": null,
+      "score": 97.0,
+      "components": {
+        "budget": {
+          "points": 20,
+          "weight": 20,
+          "reason": "360,000,000원 · 선호 예산 범위 내",
+          "quotes": [
+            "360000000"
+          ]
+        },
+        "deadline": {
+          "points": 15,
+          "weight": 15,
+          "reason": "마감까지 22일",
+          "quotes": [
+            "2026-12-23 16:00:00"
+          ]
+        },
+        "fit": {
+          "points": 15.0,
+          "weight": 15,
+          "reason": "선호 공고 유형 · 선호 사업 유형 · 선호 발주처",
+          "quotes": [
+            "일반용역",
+            "한국자산관리공사"
+          ]
+        },
+        "keywords": {
+          "points": 25.0,
+          "weight": 25,
+          "reason": "일치 태그 · 금융권 UI/UX, PMO, 감리 대응",
+          "quotes": [
+            "금융권 UI/UX 개편을 위한 PMO 및 감리 대응 용역 (참가자격: 소프트웨어사업자)"
+          ]
+        },
+        "qualification": {
+          "points": 15,
+          "weight": 15,
+          "reason": "공고에서 식별한 자격·인력 요건 충족",
+          "quotes": [
+            "금융권 UI/UX 개편을 위한 PMO 및 감리 대응 용역 (참가자격: 소프트웨어사업자)"
+          ]
+        },
+        "competition": {
+          "points": 7.0,
+          "weight": 10,
+          "reason": "경쟁 강도 낮음 추정 · 입찰공고 / 제한경쟁 / 단일예가",
+          "quotes": [
+            "제한경쟁",
+            "단일예가"
+          ]
+        }
+      },
+      "reasons": [],
+      "keywords": [
+        "금융권 UI/UX",
+        "PMO",
+        "감리 대응"
+      ],
+      "summary": "금융권 UI/UX·PMO·감리 대응 이력을 활용할 수 있고 예산도 선호 범위에 듭니다. 마감까지 22일",
+      "days_left": 22
+    },
+    {
+      "id": "bid:R26BK99000003",
+      "kind": "bid",
+      "title": "신용보증 서비스 금융권 UI/UX 고도화 및 PMO (참가자격: 중소기업)",
+      "agency": "신용보증기금",
+      "deadline": "2026-12-16T16:00:00+09:00",
+      "budget": 250000000,
+      "status": "open",
+      "regions": [],
+      "project_type": "일반용역",
+      "source_texts": [
+        "신용보증 서비스 금융권 UI/UX 고도화 및 PMO (참가자격: 중소기업)",
+        "250000000",
+        "2026-12-16 16:00:00",
+        "일반용역",
+        "신용보증기금",
+        "일반경쟁",
+        "복수예가",
+        "등록공고"
+      ],
+      "url": "",
+      "revision": "000",
+      "method": "일반경쟁",
+      "price_method": "복수예가",
+      "qualifications": [
+        "중소기업"
+      ],
+      "staff": {},
+      "duration_days": null,
+      "score": 83.67,
+      "components": {
+        "budget": {
+          "points": 20,
+          "weight": 20,
+          "reason": "250,000,000원 · 선호 예산 범위 내",
+          "quotes": [
+            "250000000"
+          ]
+        },
+        "deadline": {
+          "points": 15,
+          "weight": 15,
+          "reason": "마감까지 15일",
+          "quotes": [
+            "2026-12-16 16:00:00"
+          ]
+        },
+        "fit": {
+          "points": 15.0,
+          "weight": 15,
+          "reason": "선호 공고 유형 · 선호 사업 유형 · 선호 발주처",
+          "quotes": [
+            "일반용역",
+            "신용보증기금"
+          ]
+        },
+        "keywords": {
+          "points": 16.67,
+          "weight": 25,
+          "reason": "일치 태그 · 금융권 UI/UX, PMO",
+          "quotes": [
+            "신용보증 서비스 금융권 UI/UX 고도화 및 PMO (참가자격: 중소기업)"
+          ]
+        },
+        "qualification": {
+          "points": 15,
+          "weight": 15,
+          "reason": "공고에서 식별한 자격·인력 요건 충족",
+          "quotes": [
+            "신용보증 서비스 금융권 UI/UX 고도화 및 PMO (참가자격: 중소기업)"
+          ]
+        },
+        "competition": {
+          "points": 2.0,
+          "weight": 10,
+          "reason": "경쟁 강도 높음 추정 · 입찰공고 / 일반경쟁 / 복수예가",
+          "quotes": [
+            "일반경쟁",
+            "복수예가"
+          ]
+        }
+      },
+      "reasons": [],
+      "keywords": [
+        "금융권 UI/UX",
+        "PMO"
+      ],
+      "summary": "금융권 UI/UX·PMO 이력을 활용할 수 있고 예산도 선호 범위에 듭니다. 마감까지 15일",
+      "days_left": 15
+    },
+    {
+      "id": "prespec:R26BD99000001",
+      "kind": "prespec",
+      "title": "금융권 UI/UX 고객 여정 분석 및 채널 개편",
+      "agency": "한국자산관리공사",
+      "deadline": "2026-12-18T18:00:00+09:00",
+      "budget": 175000000,
+      "status": "unknown",
+      "regions": [],
+      "project_type": "용역",
+      "source_texts": [
+        "금융권 UI/UX 고객 여정 분석 및 채널 개편",
+        "175000000",
+        "2026-12-18 18:00:00",
+        "용역",
+        "한국자산관리공사",
+        "120"
+      ],
+      "url": "",
+      "revision": "2026-11-26 09:00:00",
+      "method": "",
+      "price_method": "",
+      "qualifications": [],
+      "staff": {},
+      "duration_days": 120,
+      "score": 71.33,
+      "components": {
+        "budget": {
+          "points": 20,
+          "weight": 20,
+          "reason": "175,000,000원 · 선호 예산 범위 내",
+          "quotes": [
+            "175000000"
+          ]
+        },
+        "deadline": {
+          "points": 15,
+          "weight": 15,
+          "reason": "마감까지 17일",
+          "quotes": [
+            "2026-12-18 18:00:00"
+          ]
+        },
+        "fit": {
+          "points": 15.0,
+          "weight": 15,
+          "reason": "선호 공고 유형 · 선호 사업 유형 · 선호 발주처",
+          "quotes": [
+            "용역",
+            "한국자산관리공사"
+          ]
+        },
+        "keywords": {
+          "points": 8.33,
+          "weight": 25,
+          "reason": "일치 태그 · 금융권 UI/UX",
+          "quotes": [
+            "금융권 UI/UX 고객 여정 분석 및 채널 개편"
+          ]
+        },
+        "qualification": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "별도 자격·인력 요건 미확인 · 공고 상세 확인",
+          "quotes": [
+            "120"
+          ]
+        },
+        "competition": {
+          "points": 5.5,
+          "weight": 10,
+          "reason": "경쟁 강도 보통 추정 · 사전규격",
+          "quotes": []
+        }
+      },
+      "reasons": [],
+      "keywords": [
+        "금융권 UI/UX"
+      ],
+      "summary": "금융권 UI/UX 이력을 활용할 수 있고 예산도 선호 범위에 듭니다. 마감까지 17일",
+      "days_left": 17
+    },
+    {
+      "id": "bid:R26BK99000002",
+      "kind": "bid",
+      "title": "항만 해양 데이터 플랫폼 센서 분석 및 이상 탐지 (참가자격: 소프트웨어사업자)",
+      "agency": "부산항만공사",
+      "deadline": "2026-12-22T16:00:00+09:00",
+      "budget": 140000000,
+      "status": "open",
+      "regions": [],
+      "project_type": "기술용역",
+      "source_texts": [
+        "항만 해양 데이터 플랫폼 센서 분석 및 이상 탐지 (참가자격: 소프트웨어사업자)",
+        "140000000",
+        "2026-12-22 16:00:00",
+        "기술용역",
+        "부산항만공사",
+        "제한경쟁",
+        "단일예가",
+        "등록공고"
+      ],
+      "url": "",
+      "revision": "000",
+      "method": "제한경쟁",
+      "price_method": "단일예가",
+      "qualifications": [
+        "소프트웨어사업자"
+      ],
+      "staff": {},
+      "duration_days": null,
+      "score": 64.5,
+      "components": {
+        "budget": {
+          "points": 20,
+          "weight": 20,
+          "reason": "140,000,000원 · 선호 예산 범위 내",
+          "quotes": [
+            "140000000"
+          ]
+        },
+        "deadline": {
+          "points": 15,
+          "weight": 15,
+          "reason": "마감까지 21일",
+          "quotes": [
+            "2026-12-22 16:00:00"
+          ]
+        },
+        "fit": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름",
+          "quotes": [
+            "기술용역",
+            "부산항만공사"
+          ]
+        },
+        "keywords": {
+          "points": 0.0,
+          "weight": 25,
+          "reason": "수행이력 일치 태그 없음",
+          "quotes": []
+        },
+        "qualification": {
+          "points": 15,
+          "weight": 15,
+          "reason": "공고에서 식별한 자격·인력 요건 충족",
+          "quotes": [
+            "항만 해양 데이터 플랫폼 센서 분석 및 이상 탐지 (참가자격: 소프트웨어사업자)"
+          ]
+        },
+        "competition": {
+          "points": 7.0,
+          "weight": 10,
+          "reason": "경쟁 강도 낮음 추정 · 입찰공고 / 제한경쟁 / 단일예가",
+          "quotes": [
+            "제한경쟁",
+            "단일예가"
+          ]
+        }
+      },
+      "reasons": [],
+      "keywords": [],
+      "summary": "예산이 선호 범위에 들어 수행 범위를 검토할 만합니다. 마감까지 21일",
+      "days_left": 21
+    },
+    {
+      "id": "prespec:R26BD99000005",
+      "kind": "prespec",
+      "title": "차세대 학술정보 서비스 이전 PMO",
+      "agency": "한국교육학술정보원",
+      "deadline": "2026-12-04T18:00:00+09:00",
+      "budget": 310000000,
+      "status": "unknown",
+      "regions": [],
+      "project_type": "용역",
+      "source_texts": [
+        "차세대 학술정보 서비스 이전 PMO",
+        "310000000",
+        "2026-12-04 18:00:00",
+        "용역",
+        "한국교육학술정보원",
+        "120"
+      ],
+      "url": "",
+      "revision": "2026-11-26 09:00:00",
+      "method": "",
+      "price_method": "",
+      "qualifications": [],
+      "staff": {},
+      "duration_days": 120,
+      "score": 57.83,
+      "components": {
+        "budget": {
+          "points": 20,
+          "weight": 20,
+          "reason": "310,000,000원 · 선호 예산 범위 내",
+          "quotes": [
+            "310000000"
+          ]
+        },
+        "deadline": {
+          "points": 9.0,
+          "weight": 15,
+          "reason": "마감까지 3일",
+          "quotes": [
+            "2026-12-04 18:00:00"
+          ]
+        },
+        "fit": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름",
+          "quotes": [
+            "용역",
+            "한국교육학술정보원"
+          ]
+        },
+        "keywords": {
+          "points": 8.33,
+          "weight": 25,
+          "reason": "일치 태그 · PMO",
+          "quotes": [
+            "차세대 학술정보 서비스 이전 PMO"
+          ]
+        },
+        "qualification": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "별도 자격·인력 요건 미확인 · 공고 상세 확인",
+          "quotes": [
+            "120"
+          ]
+        },
+        "competition": {
+          "points": 5.5,
+          "weight": 10,
+          "reason": "경쟁 강도 보통 추정 · 사전규격",
+          "quotes": []
+        }
+      },
+      "reasons": [],
+      "keywords": [
+        "PMO"
+      ],
+      "summary": "PMO 이력을 활용할 수 있고 예산도 선호 범위에 듭니다. 마감까지 3일",
+      "days_left": 3
+    },
+    {
+      "id": "prespec:R26BD99000003",
+      "kind": "prespec",
+      "title": "공공 의료원 디지털 기록 보관 시스템",
+      "agency": "국립중앙의료원",
+      "deadline": "2026-12-08T18:00:00+09:00",
+      "budget": 240000000,
+      "status": "unknown",
+      "regions": [],
+      "project_type": "용역",
+      "source_texts": [
+        "공공 의료원 디지털 기록 보관 시스템",
+        "240000000",
+        "2026-12-08 18:00:00",
+        "용역",
+        "국립중앙의료원",
+        "120"
+      ],
+      "url": "",
+      "revision": "2026-11-26 09:00:00",
+      "method": "",
+      "price_method": "",
+      "qualifications": [],
+      "staff": {},
+      "duration_days": 120,
+      "score": 53.25,
+      "components": {
+        "budget": {
+          "points": 20,
+          "weight": 20,
+          "reason": "240,000,000원 · 선호 예산 범위 내",
+          "quotes": [
+            "240000000"
+          ]
+        },
+        "deadline": {
+          "points": 12.75,
+          "weight": 15,
+          "reason": "마감까지 7일",
+          "quotes": [
+            "2026-12-08 18:00:00"
+          ]
+        },
+        "fit": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름",
+          "quotes": [
+            "용역",
+            "국립중앙의료원"
+          ]
+        },
+        "keywords": {
+          "points": 0.0,
+          "weight": 25,
+          "reason": "수행이력 일치 태그 없음",
+          "quotes": []
+        },
+        "qualification": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "별도 자격·인력 요건 미확인 · 공고 상세 확인",
+          "quotes": [
+            "120"
+          ]
+        },
+        "competition": {
+          "points": 5.5,
+          "weight": 10,
+          "reason": "경쟁 강도 보통 추정 · 사전규격",
+          "quotes": []
+        }
+      },
+      "reasons": [],
+      "keywords": [],
+      "summary": "예산이 선호 범위에 들어 수행 범위를 검토할 만합니다. 마감까지 7일",
+      "days_left": 7
+    },
+    {
+      "id": "bid:R26BK99000004",
+      "kind": "bid",
+      "title": "부두 안전 모니터링을 위한 해양 데이터 센서 분석 (참가자격: 중소기업)",
+      "agency": "부산항만공사",
+      "deadline": "2026-12-17T16:00:00+09:00",
+      "budget": 95000000,
+      "status": "open",
+      "regions": [],
+      "project_type": "기술용역",
+      "source_texts": [
+        "부두 안전 모니터링을 위한 해양 데이터 센서 분석 (참가자격: 중소기업)",
+        "95000000",
+        "2026-12-17 16:00:00",
+        "기술용역",
+        "부산항만공사",
+        "일반경쟁",
+        "복수예가",
+        "등록공고"
+      ],
+      "url": "",
+      "revision": "000",
+      "method": "일반경쟁",
+      "price_method": "복수예가",
+      "qualifications": [
+        "중소기업"
+      ],
+      "staff": {},
+      "duration_days": null,
+      "score": 49.79,
+      "components": {
+        "budget": {
+          "points": 10.29,
+          "weight": 20,
+          "reason": "95,000,000원 · 선호 예산 하한 미달",
+          "quotes": [
+            "95000000"
+          ]
+        },
+        "deadline": {
+          "points": 15,
+          "weight": 15,
+          "reason": "마감까지 16일",
+          "quotes": [
+            "2026-12-17 16:00:00"
+          ]
+        },
+        "fit": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름",
+          "quotes": [
+            "기술용역",
+            "부산항만공사"
+          ]
+        },
+        "keywords": {
+          "points": 0.0,
+          "weight": 25,
+          "reason": "수행이력 일치 태그 없음",
+          "quotes": []
+        },
+        "qualification": {
+          "points": 15,
+          "weight": 15,
+          "reason": "공고에서 식별한 자격·인력 요건 충족",
+          "quotes": [
+            "부두 안전 모니터링을 위한 해양 데이터 센서 분석 (참가자격: 중소기업)"
+          ]
+        },
+        "competition": {
+          "points": 2.0,
+          "weight": 10,
+          "reason": "경쟁 강도 높음 추정 · 입찰공고 / 일반경쟁 / 복수예가",
+          "quotes": [
+            "일반경쟁",
+            "복수예가"
+          ]
+        }
+      },
+      "reasons": [],
+      "keywords": [],
+      "summary": "공고 원문에서 참여 조건과 수행 범위를 먼저 확인하세요. 마감까지 16일",
+      "days_left": 16
+    },
+    {
+      "id": "support:990002",
+      "kind": "support",
+      "title": "서울 핀테크 서비스 사용성 개선 지원",
+      "agency": "서울경제진흥원",
+      "deadline": "2026-12-12T23:59:59+09:00",
+      "budget": null,
+      "status": "open",
+      "regions": [
+        "서울특별시"
+      ],
+      "project_type": "사업화",
+      "source_texts": [
+        "서울 핀테크 서비스 사용성 개선 지원",
+        "금융권 UI/UX 개선에 필요한 사용성 평가와 기업별 디자인 상담을 지원합니다.",
+        "참가자격: 중소기업. 수행기간: 60일.",
+        "20261212",
+        "사업화",
+        "서울경제진흥원",
+        "서울특별시",
+        "Y"
+      ],
+      "url": "",
+      "revision": "",
+      "method": "",
+      "price_method": "",
+      "qualifications": [
+        "중소기업"
+      ],
+      "staff": {},
+      "duration_days": 60,
+      "score": 48.58,
+      "components": {
+        "budget": {
+          "points": 8.0,
+          "weight": 20,
+          "reason": "예산 미공개 · 원문 확인",
+          "quotes": []
+        },
+        "deadline": {
+          "points": 12.75,
+          "weight": 15,
+          "reason": "마감까지 11일",
+          "quotes": [
+            "20261212"
+          ]
+        },
+        "fit": {
+          "points": 0.0,
+          "weight": 15,
+          "reason": "선호 유형과 다름 · 선호 사업 유형과 다름 · 선호 발주처와 다름",
+          "quotes": [
+            "사업화",
+            "서울경제진흥원"
+          ]
+        },
+        "keywords": {
+          "points": 8.33,
+          "weight": 25,
+          "reason": "일치 태그 · 금융권 UI/UX",
+          "quotes": [
+            "금융권 UI/UX 개선에 필요한 사용성 평가와 기업별 디자인 상담을 지원합니다."
+          ]
+        },
+        "qualification": {
+          "points": 15,
+          "weight": 15,
+          "reason": "공고에서 식별한 자격·인력 요건 충족",
+          "quotes": [
+            "참가자격: 중소기업.",
+            "서울특별시",
+            "수행기간: 60일."
+          ]
+        },
+        "competition": {
+          "points": 4.5,
+          "weight": 10,
+          "reason": "경쟁 강도 보통 추정 · 지원사업",
+          "quotes": []
+        }
+      },
+      "reasons": [],
+      "keywords": [
+        "금융권 UI/UX"
+      ],
+      "summary": "금융권 UI/UX 이력을 활용할 수 있습니다. 마감까지 11일",
+      "days_left": 11
+    },
+    {
+      "id": "prespec:R26BD99000002",
+      "kind": "prespec",
+      "title": "해양 데이터 수집 장치 품질관리 방안 연구",
+      "agency": "국립해양조사원",
+      "deadline": "2026-12-08T18:00:00+09:00",
+      "budget": 110000000,
+      "status": "unknown",
+      "regions": [],
+      "project_type": "용역",
+      "source_texts": [
+        "해양 데이터 수집 장치 품질관리 방안 연구",
+        "110000000",
+        "2026-12-08 18:00:00",
+        "용역",
+        "국립해양조사원",
+        "120"
+      ],
+      "url": "",
+      "revision": "2026-11-26 09:00:00",
+      "method": "",
+      "price_method": "",
+      "qualifications": [],
+      "staff": {},
+      "duration_days": 120,
+      "score": 45.17,
+      "components": {
+        "budget": {
+          "points": 11.92,
+          "weight": 20,
+          "reason": "110,000,000원 · 선호 예산 하한 미달",
+          "quotes": [
+            "110000000"
+          ]
+        },
+        "deadline": {
+          "points": 12.75,
+          "weight": 15,
+          "reason": "마감까지 7일",
+          "quotes": [
+            "2026-12-08 18:00:00"
+          ]
+        },
+        "fit": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름",
+          "quotes": [
+            "용역",
+            "국립해양조사원"
+          ]
+        },
+        "keywords": {
+          "points": 0.0,
+          "weight": 25,
+          "reason": "수행이력 일치 태그 없음",
+          "quotes": []
+        },
+        "qualification": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "별도 자격·인력 요건 미확인 · 공고 상세 확인",
+          "quotes": [
+            "120"
+          ]
+        },
+        "competition": {
+          "points": 5.5,
+          "weight": 10,
+          "reason": "경쟁 강도 보통 추정 · 사전규격",
+          "quotes": []
+        }
+      },
+      "reasons": [],
+      "keywords": [],
+      "summary": "공고 원문에서 참여 조건과 수행 범위를 먼저 확인하세요. 마감까지 7일",
+      "days_left": 7
+    },
+    {
+      "id": "bid:R26BK99000005",
+      "kind": "bid",
+      "title": "도서관 통합검색 화면 접근성 개선",
+      "agency": "경기도도서관",
+      "deadline": "2026-12-03T16:00:00+09:00",
+      "budget": 125000000,
+      "status": "open",
+      "regions": [],
+      "project_type": "일반용역",
+      "source_texts": [
+        "도서관 통합검색 화면 접근성 개선",
+        "125000000",
+        "2026-12-03 16:00:00",
+        "일반용역",
+        "경기도도서관",
+        "일반경쟁",
+        "복수예가",
+        "등록공고"
+      ],
+      "url": "",
+      "revision": "000",
+      "method": "일반경쟁",
+      "price_method": "복수예가",
+      "qualifications": [],
+      "staff": {},
+      "duration_days": null,
+      "score": 41.5,
+      "components": {
+        "budget": {
+          "points": 20,
+          "weight": 20,
+          "reason": "125,000,000원 · 선호 예산 범위 내",
+          "quotes": [
+            "125000000"
+          ]
+        },
+        "deadline": {
+          "points": 4.5,
+          "weight": 15,
+          "reason": "마감까지 2일",
+          "quotes": [
+            "2026-12-03 16:00:00"
+          ]
+        },
+        "fit": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름",
+          "quotes": [
+            "일반용역",
+            "경기도도서관"
+          ]
+        },
+        "keywords": {
+          "points": 0.0,
+          "weight": 25,
+          "reason": "수행이력 일치 태그 없음",
+          "quotes": []
+        },
+        "qualification": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "별도 자격·인력 요건 미확인 · 공고 상세 확인",
+          "quotes": []
+        },
+        "competition": {
+          "points": 2.0,
+          "weight": 10,
+          "reason": "경쟁 강도 높음 추정 · 입찰공고 / 일반경쟁 / 복수예가",
+          "quotes": [
+            "일반경쟁",
+            "복수예가"
+          ]
+        }
+      },
+      "reasons": [],
+      "keywords": [],
+      "summary": "예산이 선호 범위에 들어 수행 범위를 검토할 만합니다. 마감까지 2일",
+      "days_left": 2
+    },
+    {
+      "id": "bid:R26BK99000010",
+      "kind": "bid",
+      "title": "시민 행정 포털 통합 운영 및 인프라 교체",
+      "agency": "서울특별시",
+      "deadline": "2026-12-11T16:00:00+09:00",
+      "budget": 980000000,
+      "status": "open",
+      "regions": [],
+      "project_type": "일반용역",
+      "source_texts": [
+        "시민 행정 포털 통합 운영 및 인프라 교체",
+        "980000000",
+        "2026-12-11 16:00:00",
+        "일반용역",
+        "서울특별시",
+        "일반경쟁",
+        "복수예가",
+        "등록공고"
+      ],
+      "url": "",
+      "revision": "000",
+      "method": "일반경쟁",
+      "price_method": "복수예가",
+      "qualifications": [],
+      "staff": {},
+      "duration_days": null,
+      "score": 37.4,
+      "components": {
+        "budget": {
+          "points": 7.65,
+          "weight": 20,
+          "reason": "980,000,000원 · 선호 예산 상한 초과",
+          "quotes": [
+            "980000000"
+          ]
+        },
+        "deadline": {
+          "points": 12.75,
+          "weight": 15,
+          "reason": "마감까지 10일",
+          "quotes": [
+            "2026-12-11 16:00:00"
+          ]
+        },
+        "fit": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름",
+          "quotes": [
+            "일반용역",
+            "서울특별시"
+          ]
+        },
+        "keywords": {
+          "points": 0.0,
+          "weight": 25,
+          "reason": "수행이력 일치 태그 없음",
+          "quotes": []
+        },
+        "qualification": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "별도 자격·인력 요건 미확인 · 공고 상세 확인",
+          "quotes": []
+        },
+        "competition": {
+          "points": 2.0,
+          "weight": 10,
+          "reason": "경쟁 강도 높음 추정 · 입찰공고 / 일반경쟁 / 복수예가",
+          "quotes": [
+            "일반경쟁",
+            "복수예가"
+          ]
+        }
+      },
+      "reasons": [],
+      "keywords": [],
+      "summary": "공고 원문에서 참여 조건과 수행 범위를 먼저 확인하세요. 마감까지 10일",
+      "days_left": 10
+    }
+  ],
+  "excluded": [
+    {
+      "id": "bid:R26BK99000006",
+      "kind": "bid",
+      "title": "금융권 UI/UX 사용자 조사 및 정보구조 설계",
+      "agency": "신용보증기금",
+      "deadline": "2026-11-27T16:00:00+09:00",
+      "budget": 170000000,
+      "status": "open",
+      "regions": [],
+      "project_type": "일반용역",
+      "source_texts": [
+        "금융권 UI/UX 사용자 조사 및 정보구조 설계",
+        "170000000",
+        "2026-11-27 16:00:00",
+        "일반용역",
+        "신용보증기금",
+        "제한경쟁",
+        "복수예가",
+        "등록공고"
+      ],
+      "url": "",
+      "revision": "000",
+      "method": "제한경쟁",
+      "price_method": "복수예가",
+      "qualifications": [],
+      "staff": {},
+      "duration_days": null,
+      "score": 56.33,
+      "components": {
+        "budget": {
+          "points": 20,
+          "weight": 20,
+          "reason": "170,000,000원 · 선호 예산 범위 내",
+          "quotes": [
+            "170000000"
+          ]
+        },
+        "deadline": {
+          "points": 0,
+          "weight": 15,
+          "reason": "접수 마감 시각 경과",
+          "quotes": [
+            "2026-11-27 16:00:00"
+          ]
+        },
+        "fit": {
+          "points": 15.0,
+          "weight": 15,
+          "reason": "선호 공고 유형 · 선호 사업 유형 · 선호 발주처",
+          "quotes": [
+            "일반용역",
+            "신용보증기금"
+          ]
+        },
+        "keywords": {
+          "points": 8.33,
+          "weight": 25,
+          "reason": "일치 태그 · 금융권 UI/UX",
+          "quotes": [
+            "금융권 UI/UX 사용자 조사 및 정보구조 설계"
+          ]
+        },
+        "qualification": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "별도 자격·인력 요건 미확인 · 공고 상세 확인",
+          "quotes": []
+        },
+        "competition": {
+          "points": 5.5,
+          "weight": 10,
+          "reason": "경쟁 강도 보통 추정 · 입찰공고 / 제한경쟁 / 복수예가",
+          "quotes": [
+            "제한경쟁",
+            "복수예가"
+          ]
+        }
+      },
+      "reasons": [
+        "접수 마감 시각 경과"
+      ],
+      "keywords": [
+        "금융권 UI/UX"
+      ],
+      "summary": "검토 제외 · 접수 마감 시각 경과",
+      "days_left": -4
+    },
+    {
+      "id": "bid:R26BK99000008",
+      "kind": "bid",
+      "title": "도시철도 조명 설비 점검 (참가자격: 전기공사업)",
+      "agency": "서울교통공사",
+      "deadline": "2026-12-19T16:00:00+09:00",
+      "budget": 130000000,
+      "status": "open",
+      "regions": [],
+      "project_type": "기술용역",
+      "source_texts": [
+        "도시철도 조명 설비 점검 (참가자격: 전기공사업)",
+        "130000000",
+        "2026-12-19 16:00:00",
+        "기술용역",
+        "서울교통공사",
+        "제한경쟁",
+        "복수예가",
+        "등록공고"
+      ],
+      "url": "",
+      "revision": "000",
+      "method": "제한경쟁",
+      "price_method": "복수예가",
+      "qualifications": [
+        "전기공사업"
+      ],
+      "staff": {},
+      "duration_days": null,
+      "score": 48.0,
+      "components": {
+        "budget": {
+          "points": 20,
+          "weight": 20,
+          "reason": "130,000,000원 · 선호 예산 범위 내",
+          "quotes": [
+            "130000000"
+          ]
+        },
+        "deadline": {
+          "points": 15,
+          "weight": 15,
+          "reason": "마감까지 18일",
+          "quotes": [
+            "2026-12-19 16:00:00"
+          ]
+        },
+        "fit": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름",
+          "quotes": [
+            "기술용역",
+            "서울교통공사"
+          ]
+        },
+        "keywords": {
+          "points": 0.0,
+          "weight": 25,
+          "reason": "수행이력 일치 태그 없음",
+          "quotes": []
+        },
+        "qualification": {
+          "points": 0,
+          "weight": 15,
+          "reason": "자격 미달 · 전기공사업",
+          "quotes": [
+            "도시철도 조명 설비 점검 (참가자격: 전기공사업)"
+          ]
+        },
+        "competition": {
+          "points": 5.5,
+          "weight": 10,
+          "reason": "경쟁 강도 보통 추정 · 입찰공고 / 제한경쟁 / 복수예가",
+          "quotes": [
+            "제한경쟁",
+            "복수예가"
+          ]
+        }
+      },
+      "reasons": [
+        "자격 미달 · 전기공사업"
+      ],
+      "keywords": [],
+      "summary": "검토 제외 · 자격 미달 · 전기공사업",
+      "days_left": 18
+    },
+    {
+      "id": "bid:R26BK99000009",
+      "kind": "bid",
+      "title": "항만 센서 분석 시범 운영",
+      "agency": "울산항만공사",
+      "deadline": "2026-12-28T16:00:00+09:00",
+      "budget": 95000000,
+      "status": "cancelled",
+      "regions": [],
+      "project_type": "기술용역",
+      "source_texts": [
+        "항만 센서 분석 시범 운영",
+        "95000000",
+        "2026-12-28 16:00:00",
+        "기술용역",
+        "울산항만공사",
+        "일반경쟁",
+        "복수예가",
+        "취소공고"
+      ],
+      "url": "",
+      "revision": "001",
+      "method": "일반경쟁",
+      "price_method": "복수예가",
+      "qualifications": [],
+      "staff": {},
+      "duration_days": null,
+      "score": 42.29,
+      "components": {
+        "budget": {
+          "points": 10.29,
+          "weight": 20,
+          "reason": "95,000,000원 · 선호 예산 하한 미달",
+          "quotes": [
+            "95000000"
+          ]
+        },
+        "deadline": {
+          "points": 15,
+          "weight": 15,
+          "reason": "마감까지 27일",
+          "quotes": [
+            "2026-12-28 16:00:00"
+          ]
+        },
+        "fit": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름",
+          "quotes": [
+            "기술용역",
+            "울산항만공사"
+          ]
+        },
+        "keywords": {
+          "points": 0.0,
+          "weight": 25,
+          "reason": "수행이력 일치 태그 없음",
+          "quotes": []
+        },
+        "qualification": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "별도 자격·인력 요건 미확인 · 공고 상세 확인",
+          "quotes": []
+        },
+        "competition": {
+          "points": 2.0,
+          "weight": 10,
+          "reason": "경쟁 강도 높음 추정 · 입찰공고 / 일반경쟁 / 복수예가",
+          "quotes": [
+            "일반경쟁",
+            "복수예가"
+          ]
+        }
+      },
+      "reasons": [
+        "공고 취소"
+      ],
+      "keywords": [],
+      "summary": "검토 제외 · 공고 취소",
+      "days_left": 27
+    },
+    {
+      "id": "bid:R26BK99000007",
+      "kind": "bid",
+      "title": "제주 공공자전거 이용 현황 조사 (지역제한: 제주특별자치도)",
+      "agency": "제주특별자치도",
+      "deadline": "2026-12-21T16:00:00+09:00",
+      "budget": 80000000,
+      "status": "open",
+      "regions": [
+        "제주특별자치도"
+      ],
+      "project_type": "일반용역",
+      "source_texts": [
+        "제주 공공자전거 이용 현황 조사 (지역제한: 제주특별자치도)",
+        "80000000",
+        "2026-12-21 16:00:00",
+        "일반용역",
+        "제주특별자치도",
+        "제한경쟁",
+        "복수예가",
+        "등록공고"
+      ],
+      "url": "",
+      "revision": "000",
+      "method": "제한경쟁",
+      "price_method": "복수예가",
+      "qualifications": [],
+      "staff": {},
+      "duration_days": null,
+      "score": 36.67,
+      "components": {
+        "budget": {
+          "points": 8.67,
+          "weight": 20,
+          "reason": "80,000,000원 · 선호 예산 하한 미달",
+          "quotes": [
+            "80000000"
+          ]
+        },
+        "deadline": {
+          "points": 15,
+          "weight": 15,
+          "reason": "마감까지 20일",
+          "quotes": [
+            "2026-12-21 16:00:00"
+          ]
+        },
+        "fit": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름",
+          "quotes": [
+            "일반용역",
+            "제주특별자치도"
+          ]
+        },
+        "keywords": {
+          "points": 0.0,
+          "weight": 25,
+          "reason": "수행이력 일치 태그 없음",
+          "quotes": []
+        },
+        "qualification": {
+          "points": 0,
+          "weight": 15,
+          "reason": "지역 제한 · 제주특별자치도",
+          "quotes": [
+            "제주 공공자전거 이용 현황 조사 (지역제한: 제주특별자치도)"
+          ]
+        },
+        "competition": {
+          "points": 5.5,
+          "weight": 10,
+          "reason": "경쟁 강도 보통 추정 · 입찰공고 / 제한경쟁 / 복수예가",
+          "quotes": [
+            "제한경쟁",
+            "복수예가"
+          ]
+        }
+      },
+      "reasons": [
+        "지역 제한 · 제주특별자치도"
+      ],
+      "keywords": [],
+      "summary": "검토 제외 · 지역 제한 · 제주특별자치도",
+      "days_left": 20
+    },
+    {
+      "id": "prespec:R26BD99000004",
+      "kind": "prespec",
+      "title": "지역 박물관 온라인 전시 설계",
+      "agency": "국립중앙박물관",
+      "deadline": "2026-11-30T18:00:00+09:00",
+      "budget": 72000000,
+      "status": "unknown",
+      "regions": [],
+      "project_type": "용역",
+      "source_texts": [
+        "지역 박물관 온라인 전시 설계",
+        "72000000",
+        "2026-11-30 18:00:00",
+        "용역",
+        "국립중앙박물관",
+        "120"
+      ],
+      "url": "",
+      "revision": "2026-11-26 09:00:00",
+      "method": "",
+      "price_method": "",
+      "qualifications": [],
+      "staff": {},
+      "duration_days": 120,
+      "score": 28.3,
+      "components": {
+        "budget": {
+          "points": 7.8,
+          "weight": 20,
+          "reason": "72,000,000원 · 선호 예산 하한 미달",
+          "quotes": [
+            "72000000"
+          ]
+        },
+        "deadline": {
+          "points": 0,
+          "weight": 15,
+          "reason": "접수 마감 시각 경과",
+          "quotes": [
+            "2026-11-30 18:00:00"
+          ]
+        },
+        "fit": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "선호 공고 유형 · 선호 사업 유형 · 선호 발주처와 다름",
+          "quotes": [
+            "용역",
+            "국립중앙박물관"
+          ]
+        },
+        "keywords": {
+          "points": 0.0,
+          "weight": 25,
+          "reason": "수행이력 일치 태그 없음",
+          "quotes": []
+        },
+        "qualification": {
+          "points": 7.5,
+          "weight": 15,
+          "reason": "별도 자격·인력 요건 미확인 · 공고 상세 확인",
+          "quotes": [
+            "120"
+          ]
+        },
+        "competition": {
+          "points": 5.5,
+          "weight": 10,
+          "reason": "경쟁 강도 보통 추정 · 사전규격",
+          "quotes": []
+        }
+      },
+      "reasons": [
+        "접수 마감 시각 경과"
+      ],
+      "keywords": [],
+      "summary": "검토 제외 · 접수 마감 시각 경과",
+      "days_left": -1
+    },
+    {
+      "id": "support:990001",
+      "kind": "support",
+      "title": "항만 기술 창업기업 실증 모집",
+      "agency": "부산테크노파크",
+      "deadline": "2026-12-20T23:59:59+09:00",
+      "budget": null,
+      "status": "open",
+      "regions": [
+        "부산광역시"
+      ],
+      "project_type": "기술개발",
+      "source_texts": [
+        "항만 기술 창업기업 실증 모집",
+        "해양 데이터 기반 이상 탐지 서비스를 항만에서 실증할 창업기업을 모집합니다. 센서 분석 모델의 성능 평가와 현장 검증을 지원합니다.",
+        "참가자격: 창업기업. 필수인력: 데이터 분석가 2명. 수행기간: 90일.",
+        "20261220",
+        "기술개발",
+        "부산테크노파크",
+        "부산광역시",
+        "Y"
+      ],
+      "url": "",
+      "revision": "",
+      "method": "",
+      "price_method": "",
+      "qualifications": [
+        "창업기업"
+      ],
+      "staff": {
+        "데이터 분석가": 2
+      },
+      "duration_days": 90,
+      "score": 27.5,
+      "components": {
+        "budget": {
+          "points": 8.0,
+          "weight": 20,
+          "reason": "예산 미공개 · 원문 확인",
+          "quotes": []
+        },
+        "deadline": {
+          "points": 15,
+          "weight": 15,
+          "reason": "마감까지 19일",
+          "quotes": [
+            "20261220"
+          ]
+        },
+        "fit": {
+          "points": 0.0,
+          "weight": 15,
+          "reason": "선호 유형과 다름 · 선호 사업 유형과 다름 · 선호 발주처와 다름",
+          "quotes": [
+            "기술개발",
+            "부산테크노파크"
+          ]
+        },
+        "keywords": {
+          "points": 0.0,
+          "weight": 25,
+          "reason": "수행이력 일치 태그 없음",
+          "quotes": []
+        },
+        "qualification": {
+          "points": 0,
+          "weight": 15,
+          "reason": "자격 미달 · 창업기업 / 인력 미달 · 데이터 분석가 2명 필요, 0명 보유 / 지역 제한 · 부산광역시",
+          "quotes": [
+            "참가자격: 창업기업.",
+            "필수인력: 데이터 분석가 2명.",
+            "부산광역시",
+            "수행기간: 90일."
+          ]
+        },
+        "competition": {
+          "points": 4.5,
+          "weight": 10,
+          "reason": "경쟁 강도 보통 추정 · 지원사업",
+          "quotes": []
+        }
+      },
+      "reasons": [
+        "자격 미달 · 창업기업",
+        "인력 미달 · 데이터 분석가 2명 필요, 0명 보유",
+        "지역 제한 · 부산광역시"
+      ],
+      "keywords": [],
+      "summary": "검토 제외 · 자격 미달 · 창업기업 / 인력 미달 · 데이터 분석가 2명 필요, 0명 보유 / 지역 제한 · 부산광역시",
+      "days_left": 19
+    },
+    {
+      "id": "support:990003",
+      "kind": "support",
+      "title": "공공데이터 품질 진단 전문가 파견 지원",
+      "agency": "경기테크노파크",
+      "deadline": "2026-12-29T23:59:59+09:00",
+      "budget": null,
+      "status": "open",
+      "regions": [],
+      "project_type": "사업화",
+      "source_texts": [
+        "공공데이터 품질 진단 전문가 파견 지원",
+        "공공데이터 품질 진단 도구의 현장 적용을 지원합니다. 전문 인력 보유 현황을 신청서에 기재해야 합니다.",
+        "참가자격: 중소기업. 필수인력: 데이터 분석가 5명.",
+        "20261229",
+        "사업화",
+        "경기테크노파크",
+        "전국",
+        "Y"
+      ],
+      "url": "",
+      "revision": "",
+      "method": "",
+      "price_method": "",
+      "qualifications": [
+        "중소기업"
+      ],
+      "staff": {
+        "데이터 분석가": 5
+      },
+      "duration_days": null,
+      "score": 27.5,
+      "components": {
+        "budget": {
+          "points": 8.0,
+          "weight": 20,
+          "reason": "예산 미공개 · 원문 확인",
+          "quotes": []
+        },
+        "deadline": {
+          "points": 15,
+          "weight": 15,
+          "reason": "마감까지 28일",
+          "quotes": [
+            "20261229"
+          ]
+        },
+        "fit": {
+          "points": 0.0,
+          "weight": 15,
+          "reason": "선호 유형과 다름 · 선호 사업 유형과 다름 · 선호 발주처와 다름",
+          "quotes": [
+            "사업화",
+            "경기테크노파크"
+          ]
+        },
+        "keywords": {
+          "points": 0.0,
+          "weight": 25,
+          "reason": "수행이력 일치 태그 없음",
+          "quotes": []
+        },
+        "qualification": {
+          "points": 0,
+          "weight": 15,
+          "reason": "인력 미달 · 데이터 분석가 5명 필요, 0명 보유",
+          "quotes": [
+            "참가자격: 중소기업.",
+            "필수인력: 데이터 분석가 5명."
+          ]
+        },
+        "competition": {
+          "points": 4.5,
+          "weight": 10,
+          "reason": "경쟁 강도 보통 추정 · 지원사업",
+          "quotes": []
+        }
+      },
+      "reasons": [
+        "인력 미달 · 데이터 분석가 5명 필요, 0명 보유"
+      ],
+      "keywords": [],
+      "summary": "검토 제외 · 인력 미달 · 데이터 분석가 5명 필요, 0명 보유",
+      "days_left": 28
+    },
+    {
+      "id": "support:990004",
+      "kind": "support",
+      "title": "창업기업 공동 실증 연구 지원",
+      "agency": "창업진흥원",
+      "deadline": "2026-12-30T23:59:59+09:00",
+      "budget": null,
+      "status": "open",
+      "regions": [],
+      "project_type": "기술개발",
+      "source_texts": [
+        "창업기업 공동 실증 연구 지원",
+        "창업기업의 제품 검증과 장기 실증 연구를 지원합니다. 협약 기간 전체를 참여할 수 있어야 합니다.",
+        "참가자격: 창업기업. 수행기간: 365일.",
+        "20261230",
+        "기술개발",
+        "창업진흥원",
+        "전국",
+        "Y"
+      ],
+      "url": "",
+      "revision": "",
+      "method": "",
+      "price_method": "",
+      "qualifications": [
+        "창업기업"
+      ],
+      "staff": {},
+      "duration_days": 365,
+      "score": 27.5,
+      "components": {
+        "budget": {
+          "points": 8.0,
+          "weight": 20,
+          "reason": "예산 미공개 · 원문 확인",
+          "quotes": []
+        },
+        "deadline": {
+          "points": 15,
+          "weight": 15,
+          "reason": "마감까지 29일",
+          "quotes": [
+            "20261230"
+          ]
+        },
+        "fit": {
+          "points": 0.0,
+          "weight": 15,
+          "reason": "선호 유형과 다름 · 선호 사업 유형과 다름 · 선호 발주처와 다름",
+          "quotes": [
+            "기술개발",
+            "창업진흥원"
+          ]
+        },
+        "keywords": {
+          "points": 0.0,
+          "weight": 25,
+          "reason": "수행이력 일치 태그 없음",
+          "quotes": []
+        },
+        "qualification": {
+          "points": 0,
+          "weight": 15,
+          "reason": "자격 미달 · 창업기업 / 수행 가능 기간 초과 · 365일 필요, 최대 240일",
+          "quotes": [
+            "참가자격: 창업기업.",
+            "수행기간: 365일."
+          ]
+        },
+        "competition": {
+          "points": 4.5,
+          "weight": 10,
+          "reason": "경쟁 강도 보통 추정 · 지원사업",
+          "quotes": []
+        }
+      },
+      "reasons": [
+        "자격 미달 · 창업기업",
+        "수행 가능 기간 초과 · 365일 필요, 최대 240일"
+      ],
+      "keywords": [],
+      "summary": "검토 제외 · 자격 미달 · 창업기업 / 수행 가능 기간 초과 · 365일 필요, 최대 240일",
+      "days_left": 29
+    },
+    {
+      "id": "support:990005",
+      "kind": "support",
+      "title": "예비 창업자 기초 멘토링",
+      "agency": "부산창조경제혁신센터",
+      "deadline": "2026-11-28T23:59:59+09:00",
+      "budget": null,
+      "status": "closed",
+      "regions": [
+        "부산광역시"
+      ],
+      "project_type": "멘토링ㆍ컨설팅ㆍ교육",
+      "source_texts": [
+        "예비 창업자 기초 멘토링",
+        "해양산업에 처음 진출하는 예비 창업자에게 온라인 멘토링을 제공합니다.",
+        "사업자 등록을 준비하는 예비 창업자가 신청할 수 있습니다.",
+        "20261128",
+        "멘토링ㆍ컨설팅ㆍ교육",
+        "부산창조경제혁신센터",
+        "부산광역시",
+        "N"
+      ],
+      "url": "",
+      "revision": "",
+      "method": "",
+      "price_method": "",
+      "qualifications": [],
+      "staff": {},
+      "duration_days": null,
+      "score": 12.5,
+      "components": {
+        "budget": {
+          "points": 8.0,
+          "weight": 20,
+          "reason": "예산 미공개 · 원문 확인",
+          "quotes": []
+        },
+        "deadline": {
+          "points": 0,
+          "weight": 15,
+          "reason": "접수 마감 시각 경과",
+          "quotes": [
+            "20261128"
+          ]
+        },
+        "fit": {
+          "points": 0.0,
+          "weight": 15,
+          "reason": "선호 유형과 다름 · 선호 사업 유형과 다름 · 선호 발주처와 다름",
+          "quotes": [
+            "멘토링ㆍ컨설팅ㆍ교육",
+            "부산창조경제혁신센터"
+          ]
+        },
+        "keywords": {
+          "points": 0.0,
+          "weight": 25,
+          "reason": "수행이력 일치 태그 없음",
+          "quotes": []
+        },
+        "qualification": {
+          "points": 0,
+          "weight": 15,
+          "reason": "지역 제한 · 부산광역시",
+          "quotes": [
+            "부산광역시"
+          ]
+        },
+        "competition": {
+          "points": 4.5,
+          "weight": 10,
+          "reason": "경쟁 강도 보통 추정 · 지원사업",
+          "quotes": []
+        }
+      },
+      "reasons": [
+        "지역 제한 · 부산광역시",
+        "접수 마감"
+      ],
+      "keywords": [],
+      "summary": "검토 제외 · 지역 제한 · 부산광역시 / 접수 마감",
+      "days_left": -3
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# 각 항목의 만점. 합계는 100점입니다.
+weights:
+  budget: 20
+  deadline: 15
+  fit: 15
+  keywords: 25
+  qualification: 15
+  competition: 10
+
+top_n: 5
+watch_days: 7

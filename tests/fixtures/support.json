@@ -1,0 +1,74 @@
+{
+  "currentCount": 5,
+  "data": [
+    {
+      "pbanc_sn": 990001,
+      "biz_pbanc_nm": "항만 기술 창업기업 실증 모집",
+      "pbanc_ntrp_nm": "부산테크노파크",
+      "supt_regin": "부산광역시",
+      "supt_biz_clsfc": "기술개발",
+      "pbanc_rcpt_bgng_dt": "20261120",
+      "pbanc_rcpt_end_dt": "20261220",
+      "rcrt_prgs_yn": "Y",
+      "pbanc_ctnt": "해양 데이터 기반 이상 탐지 서비스를 항만에서 실증할 창업기업을 모집합니다. 센서 분석 모델의 성능 평가와 현장 검증을 지원합니다.",
+      "aply_trgt_ctnt": "참가자격: 창업기업. 필수인력: 데이터 분석가 2명. 수행기간: 90일.",
+      "detl_pg_url": ""
+    },
+    {
+      "pbanc_sn": 990002,
+      "biz_pbanc_nm": "서울 핀테크 서비스 사용성 개선 지원",
+      "pbanc_ntrp_nm": "서울경제진흥원",
+      "supt_regin": "서울특별시",
+      "supt_biz_clsfc": "사업화",
+      "pbanc_rcpt_bgng_dt": "20261120",
+      "pbanc_rcpt_end_dt": "20261212",
+      "rcrt_prgs_yn": "Y",
+      "pbanc_ctnt": "금융권 UI/UX 개선에 필요한 사용성 평가와 기업별 디자인 상담을 지원합니다.",
+      "aply_trgt_ctnt": "참가자격: 중소기업. 수행기간: 60일.",
+      "detl_pg_url": ""
+    },
+    {
+      "pbanc_sn": 990003,
+      "biz_pbanc_nm": "공공데이터 품질 진단 전문가 파견 지원",
+      "pbanc_ntrp_nm": "경기테크노파크",
+      "supt_regin": "전국",
+      "supt_biz_clsfc": "사업화",
+      "pbanc_rcpt_bgng_dt": "20261120",
+      "pbanc_rcpt_end_dt": "20261229",
+      "rcrt_prgs_yn": "Y",
+      "pbanc_ctnt": "공공데이터 품질 진단 도구의 현장 적용을 지원합니다. 전문 인력 보유 현황을 신청서에 기재해야 합니다.",
+      "aply_trgt_ctnt": "참가자격: 중소기업. 필수인력: 데이터 분석가 5명.",
+      "detl_pg_url": ""
+    },
+    {
+      "pbanc_sn": 990004,
+      "biz_pbanc_nm": "창업기업 공동 실증 연구 지원",
+      "pbanc_ntrp_nm": "창업진흥원",
+      "supt_regin": "전국",
+      "supt_biz_clsfc": "기술개발",
+      "pbanc_rcpt_bgng_dt": "20261120",
+      "pbanc_rcpt_end_dt": "20261230",
+      "rcrt_prgs_yn": "Y",
+      "pbanc_ctnt": "창업기업의 제품 검증과 장기 실증 연구를 지원합니다. 협약 기간 전체를 참여할 수 있어야 합니다.",
+      "aply_trgt_ctnt": "참가자격: 창업기업. 수행기간: 365일.",
+      "detl_pg_url": ""
+    },
+    {
+      "pbanc_sn": 990005,
+      "biz_pbanc_nm": "예비 창업자 기초 멘토링",
+      "pbanc_ntrp_nm": "부산창조경제혁신센터",
+      "supt_regin": "부산광역시",
+      "supt_biz_clsfc": "멘토링ㆍ컨설팅ㆍ교육",
+      "pbanc_rcpt_bgng_dt": "20261120",
+      "pbanc_rcpt_end_dt": "20261128",
+      "rcrt_prgs_yn": "N",
+      "pbanc_ctnt": "해양산업에 처음 진출하는 예비 창업자에게 온라인 멘토링을 제공합니다.",
+      "aply_trgt_ctnt": "사업자 등록을 준비하는 예비 창업자가 신청할 수 있습니다.",
+      "detl_pg_url": ""
+    }
+  ],
+  "matchCount": 5,
+  "page": 1,
+  "perPage": 100,
+  "totalCount": 5
+}

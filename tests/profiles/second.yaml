@@ -1,0 +1,17 @@
+name: 해온 데이터랩
+tags:
+  - 해양 데이터
+  - 이상 탐지
+  - 센서 분석
+budget_min: 50000000
+budget_max: 160000000
+regions: [부산, 울산]
+max_duration_days: 180
+staff:
+  PM: 1
+  데이터 분석가: 3
+  개발자: 3
+qualifications: [소프트웨어사업자, 중소기업, 창업기업]
+preferred_kinds: [bid, support]
+preferred_project_types: [정보화, 기술개발]
+preferred_agencies: [부산항만공사, 부산테크노파크]

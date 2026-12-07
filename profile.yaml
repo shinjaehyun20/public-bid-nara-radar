@@ -1,0 +1,17 @@
+name: 한결 디지털금융
+tags:
+  - 금융권 UI/UX
+  - PMO
+  - 감리 대응
+budget_min: 120000000
+budget_max: 500000000
+regions: [서울, 경기]
+max_duration_days: 240
+staff:
+  PM: 2
+  UX 디자이너: 4
+  개발자: 6
+qualifications: [소프트웨어사업자, 중소기업]
+preferred_kinds: [bid, prespec]
+preferred_project_types: [정보화, 용역]
+preferred_agencies: [한국자산관리공사, 신용보증기금]

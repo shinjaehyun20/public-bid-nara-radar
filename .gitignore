@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+dist/
+build/
+.radar.lock
+.pytest_cache/
+__pycache__/
+.xray-cache/
